@@ -29,7 +29,7 @@ pip install -e '.[dev]'
 | `split` | deterministic group-wise calib / dev / frozen_test split (B) |
 | `collect-replays` | pull `router_replay` records from the router management API and join them against the labeled case list (`--unlabeled` emits raw diagnostic rows) |
 | `attribute` | run the E1 / decision_mismatch / E2 / E3 misroute attribution over labeled records |
-| `bank` | build / apply the per-case, per-model answer bank |
+| `bank` | build, import, or apply the per-case, per-model answer bank |
 | `propose-thresholds` | bounded single-signal threshold perturbations over a base config |
 | `propose-rule-thresholds` | move every predicate site of one signal inside a decision's rule at once, with site provenance (C) |
 | `run` | replay-tier evaluation of candidate configs -> RANKED ledger records (A1/A5) |
@@ -143,6 +143,24 @@ unverifiable references are rejected (exit 2):
   the file bytes
 - `diag:<path>@sha256:<hex>#<anchor>`: a diagnosis artifact anchored at a
   location inside the file
+
+## Import Shadow answers
+
+```bash
+recipe-lab bank import-shadow --manifest shadow-manifest.json \
+  --replays replay-details.jsonl --cases splits/dev.jsonl --output bank.jsonl
+```
+
+`bank import-shadow` grades captured answers from a `shadow-dataset.v2`
+manifest and authorized Replay detail records (`showDetails=true`) into an
+answer bank JSONL for `bank apply` and `run`. Requests join to `--cases` by
+`request_id == case_id` or exact `prompt` match, or via an explicit
+`--case-map request-cases.json` (`{"request-1": "case-1"}`). Pass `--split`
+to restrict import to one manifest split (`frozen_test` is quarantined). The
+importer supports single-choice OpenAI chat primary replies and untruncated
+Shadow text captures, verifies SHA-256 `output_digest` values against the
+manifest, and prints counts and per-entry source lineage as JSON. Keep Replay
+details and the resulting answer bank in authorized storage.
 
 ## Record format (attribution input)
 

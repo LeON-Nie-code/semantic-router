@@ -76,6 +76,7 @@ from .runner import (
     replay_metric_value,
     routed_cost_index,
 )
+from .shadow_bank import import_shadow_bank
 from .splitting import (
     default_split_rule,
     load_cases,
@@ -299,6 +300,21 @@ def cmd_collect_replays(args: argparse.Namespace) -> int:
 
 
 def cmd_bank(args: argparse.Namespace) -> int:
+    if args.bank_action == "import-shadow":
+        try:
+            report = import_shadow_bank(
+                args.manifest,
+                args.replays,
+                args.cases,
+                args.output,
+                case_map_path=args.case_map,
+                split=args.split,
+            )
+        except (ContractError, OSError) as exc:
+            _fail(f"shadow answer bank import error: {exc}")
+        _print_json(report)
+        return 0
+
     if args.bank_action == "build":
         cases = []
         with Path(args.cases).open("r", encoding="utf-8") as fh:
@@ -1392,7 +1408,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_collect.set_defaults(func=cmd_collect_replays)
 
     p_bank = sub.add_parser(
-        "bank", help="build or apply the per-case/per-model answer bank"
+        "bank", help="build, import, or apply the per-case/per-model answer bank"
     )
     bank_sub = p_bank.add_subparsers(dest="bank_action", required=True)
 
@@ -1413,6 +1429,31 @@ def build_parser() -> argparse.ArgumentParser:
     p_bbuild.add_argument("--output", required=True, help="output bank JSONL path")
     p_bbuild.add_argument("--timeout", type=float, default=180.0)
     p_bbuild.set_defaults(func=cmd_bank)
+
+    p_bimport = bank_sub.add_parser(
+        "import-shadow", help="grade and import approved Shadow Replay captures"
+    )
+    p_bimport.add_argument(
+        "--manifest", required=True, help="Shadow dataset v2 manifest"
+    )
+    p_bimport.add_argument(
+        "--replays", required=True, help="authorized Replay details JSONL"
+    )
+    p_bimport.add_argument(
+        "--cases", required=True, help="labeled benchmark cases JSONL"
+    )
+    p_bimport.add_argument("--output", required=True, help="output bank JSONL path")
+    p_bimport.add_argument(
+        "--case-map",
+        default=None,
+        help="optional JSON object mapping request IDs to case IDs",
+    )
+    p_bimport.add_argument(
+        "--split",
+        default=None,
+        help="optional manifest split name to import (frozen_test is quarantined)",
+    )
+    p_bimport.set_defaults(func=cmd_bank)
 
     p_bapply = bank_sub.add_parser(
         "apply", help="join bank correctness into attribution records"
