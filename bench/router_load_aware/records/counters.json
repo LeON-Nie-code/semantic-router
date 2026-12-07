@@ -1,0 +1,146 @@
+{
+  "r1-least_request-uneven": {
+    "router_requests_by_replica": [
+      281,
+      583
+    ],
+    "load_aware_picks": {},
+    "prefix_cache_by_replica": [
+      {
+        "vllm:prefix_cache_queries_total": 3761439,
+        "vllm:prefix_cache_hits_total": 746240
+      },
+      {
+        "vllm:prefix_cache_queries_total": 4651637,
+        "vllm:prefix_cache_hits_total": 1839600
+      }
+    ]
+  },
+  "r1-least_request-uniform": {
+    "router_requests_by_replica": [
+      599,
+      434
+    ],
+    "load_aware_picks": {},
+    "prefix_cache_by_replica": [
+      {
+        "vllm:prefix_cache_queries_total": 4830355,
+        "vllm:prefix_cache_hits_total": 1905152
+      },
+      {
+        "vllm:prefix_cache_queries_total": 4117843,
+        "vllm:prefix_cache_hits_total": 1573424
+      }
+    ]
+  },
+  "r1-load_aware-uneven": {
+    "router_requests_by_replica": [
+      128,
+      818
+    ],
+    "load_aware_picks": {
+      "telemetry": 946
+    },
+    "prefix_cache_by_replica": [
+      {
+        "vllm:prefix_cache_queries_total": 2974635,
+        "vllm:prefix_cache_hits_total": 466144
+      },
+      {
+        "vllm:prefix_cache_queries_total": 6518345,
+        "vllm:prefix_cache_hits_total": 2689344
+      }
+    ]
+  },
+  "r1-load_aware-uniform": {
+    "router_requests_by_replica": [
+      686,
+      641
+    ],
+    "load_aware_picks": {
+      "telemetry": 1327
+    },
+    "prefix_cache_by_replica": [
+      {
+        "vllm:prefix_cache_queries_total": 5100799,
+        "vllm:prefix_cache_hits_total": 1817840
+      },
+      {
+        "vllm:prefix_cache_queries_total": 5771741,
+        "vllm:prefix_cache_hits_total": 2402832
+      }
+    ]
+  },
+  "r2-least_request-uneven": {
+    "router_requests_by_replica": [
+      266,
+      582
+    ],
+    "load_aware_picks": {},
+    "prefix_cache_by_replica": [
+      {
+        "vllm:prefix_cache_queries_total": 3619102,
+        "vllm:prefix_cache_hits_total": 813088
+      },
+      {
+        "vllm:prefix_cache_queries_total": 4596630,
+        "vllm:prefix_cache_hits_total": 1834000
+      }
+    ]
+  },
+  "r2-least_request-uniform": {
+    "router_requests_by_replica": [
+      634,
+      667
+    ],
+    "load_aware_picks": {},
+    "prefix_cache_by_replica": [
+      {
+        "vllm:prefix_cache_queries_total": 5784784,
+        "vllm:prefix_cache_hits_total": 2456528
+      },
+      {
+        "vllm:prefix_cache_queries_total": 4819551,
+        "vllm:prefix_cache_hits_total": 1443888
+      }
+    ]
+  },
+  "r2-load_aware-uneven": {
+    "router_requests_by_replica": [
+      120,
+      802
+    ],
+    "load_aware_picks": {
+      "telemetry": 922
+    },
+    "prefix_cache_by_replica": [
+      {
+        "vllm:prefix_cache_queries_total": 2939723,
+        "vllm:prefix_cache_hits_total": 316864
+      },
+      {
+        "vllm:prefix_cache_queries_total": 6223722,
+        "vllm:prefix_cache_hits_total": 2482640
+      }
+    ]
+  },
+  "r2-load_aware-uniform": {
+    "router_requests_by_replica": [
+      650,
+      674
+    ],
+    "load_aware_picks": {
+      "telemetry": 1324
+    },
+    "prefix_cache_by_replica": [
+      {
+        "vllm:prefix_cache_queries_total": 5227889,
+        "vllm:prefix_cache_hits_total": 2062816
+      },
+      {
+        "vllm:prefix_cache_queries_total": 5585864,
+        "vllm:prefix_cache_hits_total": 2234208
+      }
+    ]
+  }
+}
