@@ -16,6 +16,10 @@ func TestApplicationRuleOnUnknownAndOnUnscannedTakeTheirValues(t *testing.T) {
 		"no_match":       {applicationRuleSpec{signalType: SignalTypePII, preset: presets.PII, onUnknown: "no_match"}, ""},
 		"another value":  {applicationRuleSpec{signalType: SignalTypeJailbreak, preset: presets.Jailbreak, onUnknown: "fail_request"}, "on_unknown must be match or no_match"},
 		"response stage": {applicationRuleSpec{signalType: SignalTypeJailbreak, preset: presets.Jailbreak, stage: presets.StageResponse, onUnknown: "match"}, "response_guard plugin's on_unknown"},
+		"safety tool results at response stage": {
+			applicationRuleSpec{signalType: SignalTypeSafety, preset: presets.Harm, stage: presets.StageResponse, input: SystemOneInput{ToolResults: true}},
+			"input.tool_results applies to a request-stage safety rule",
+		},
 		"best effort":    {applicationRuleSpec{signalType: SignalTypePII, preset: presets.PII, onUnscanned: "best_effort"}, ""},
 		"v0.4 allow":     {applicationRuleSpec{signalType: SignalTypeJailbreak, preset: presets.Jailbreak, onUnscanned: "allow"}, "on_unscanned must be best_effort, match, no_match or unknown"},
 		"min_coverage":   {applicationRuleSpec{signalType: SignalTypeSafety, preset: presets.Harm, onUnscanned: "best_effort", minCoverage: 0.5}, ""},
@@ -34,6 +38,25 @@ func TestApplicationRuleOnUnknownAndOnUnscannedTakeTheirValues(t *testing.T) {
 		if tc.want != "" && (err == nil || !strings.Contains(err.Error(), tc.want)) {
 			t.Errorf("%s: error = %v, want %q", name, err, tc.want)
 		}
+	}
+}
+
+func TestSafetyToolResultInputAndFailurePolicy(t *testing.T) {
+	cfg := &RouterConfig{}
+	cfg.SafetyRules = []SafetyRule{
+		{Name: "ordinary"},
+		{Name: "guard", Input: SafetyRuleInput{ToolResults: true}},
+		{Name: "opt_out", Input: SafetyRuleInput{ToolResults: true}, OnUnknown: "no_match", OnUnscanned: "match"},
+	}
+	rules := cfg.ApplicationRules()
+	if rules[0].Rule.Input.ToolResults || rules[0].FailClosed {
+		t.Fatal("ordinary safety rule changed its defaults")
+	}
+	if !rules[1].Rule.Input.ToolResults || !rules[1].FailClosed {
+		t.Fatal("tool-reading safety rule did not compile with fail-closed behavior")
+	}
+	if rules[2].FailClosed || rules[2].Rule.OnUnscanned != SystemOneUnscannedMatch {
+		t.Fatal("tool-reading safety rule did not keep its configured failure policies")
 	}
 }
 

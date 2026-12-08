@@ -64,6 +64,9 @@ recipes:
 | `labels` | Harm categories the rule matches; without them, the rule matches an unsafe request |
 | `predicate` | Without labels, the least probability of `unsafe`: by default the model's calibrated threshold (0.52 on vela3-fast) at the request stage, else 0.5. With labels, the least probability of a listed category; without one, the model's own selection |
 | `stage` | `request` (default) or `response`, which reads the model's answer |
+| `input.tool_results` | Also read tool results at the request stage. Off by default |
+| `on_unscanned` | Handle unread input with `best_effort` (default), `match`, `no_match`, or `unknown` |
+| `on_unknown` | Request-stage scan failure policy. Tool-reading rules match by default; set `no_match` to opt out |
 | `min_coverage` | The share of a long input's windows, 0 to 1, that must have been read to decide on them; below it the rule is unknown. Off by default |
 | `deployment`, `timeout_ms` | The deployment that answers, and the answer's deadline |
 
@@ -85,6 +88,11 @@ decides on the windows read, once they are its `min_coverage` share of them if
 it sets one; below that share it is unknown. A model that answers no window
 leaves the rule unknown, and the decision's `rules.on_unknown` decides:
 `fail_request` above returns HTTP 503.
+
+With [tool-turn hold](../../learning/protection#guard-checks-on-held-tool-turns),
+a request-stage safety guard configured to read tool results scans the
+results added since the instruction that established the hold. Coverage and
+the guard decision's failure policy apply as on a normal request.
 
 ### Harm categories
 

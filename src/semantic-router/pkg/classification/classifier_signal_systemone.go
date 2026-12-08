@@ -133,6 +133,7 @@ type systemOneReading struct {
 	turns                 []ConversationTurn
 	toolResults           []string
 	toolResultsIncomplete bool
+	heldToolGuard         bool
 	imagesIncomplete      bool
 	answer                string
 	context               string
@@ -387,13 +388,14 @@ func (r systemOneReading) unread(rule config.SystemOneRule) string {
 // empty when it reads it all. minCoverage is the share of a long input's
 // windows best_effort must have read to decide on them.
 type askedRule struct {
-	signalType  string
-	rule        config.SystemOneRule
-	preset      string
-	failClosed  bool
-	path        string
-	unread      string
-	minCoverage float64
+	reportSingleWindow bool
+	signalType         string
+	rule               config.SystemOneRule
+	preset             string
+	failClosed         bool
+	path               string
+	unread             string
+	minCoverage        float64
 }
 
 func systemOneAsked(rule config.SystemOneRule) askedRule {

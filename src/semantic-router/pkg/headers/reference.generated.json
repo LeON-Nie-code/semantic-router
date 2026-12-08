@@ -107,6 +107,17 @@
       "doc": "Model alias the Router selected."
     },
     {
+      "name": "x-vsr-ladder-move",
+      "direction": [
+        "response"
+      ],
+      "surface": "public",
+      "sensitivity": "none",
+      "owner": "routing",
+      "version": "v0.5",
+      "doc": "`hold` on a tool turn that reused its instruction's routing decision and model."
+    },
+    {
       "name": "x-vsr-replay-id",
       "direction": [
         "response"
@@ -1100,6 +1111,7 @@
     "x-vsr-selected-recipe",
     "x-vsr-selected-decision",
     "x-vsr-selected-model",
+    "x-vsr-ladder-move",
     "x-vsr-replay-id",
     "x-vsr-cost",
     "x-vsr-cost-currency",

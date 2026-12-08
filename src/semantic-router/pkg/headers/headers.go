@@ -156,6 +156,9 @@ const (
 	// VSRSelectedModel is the model alias the Router selected.
 	VSRSelectedModel = "x-vsr-selected-model"
 
+	// VSRLadderMove reports a tool turn that reused its instruction's model.
+	VSRLadderMove = "x-vsr-ladder-move"
+
 	// RouterReplayID carries the identifier for a captured replay record.
 	// Value: opaque replay token
 	RouterReplayID = "x-vsr-replay-id"

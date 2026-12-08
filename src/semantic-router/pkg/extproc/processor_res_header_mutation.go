@@ -82,6 +82,9 @@ func (builder *responseHeaderMutationBuilder) addPublicRoutingHeaders(ctx *Reque
 	builder.addString(headers.VSRSelectedRecipe, string(ctx.Routing.RecipeName()))
 	builder.addString(headers.VSRSelectedDecision, ctx.VSRSelectedDecisionName)
 	builder.addString(headers.VSRSelectedModel, ctx.VSRSelectedModel)
+	if ctx.VSRSelectionMethod == selectionMethodHoldDecision {
+		builder.addString(headers.VSRLadderMove, "hold")
+	}
 	builder.addString(headers.RouterReplayID, ctx.RouterReplayID)
 }
 

@@ -923,10 +923,12 @@ func (c *Classifier) recordScanCoverage(results *SignalResults, asked askedRule,
 	key := signalConfidenceKey(asked.signalType, asked.rule.Name)
 	signal := signalConfidenceKey(asked.signalType, c.scopedSignalName(asked.rule.Name))
 	metrics.RecordSignalScanCoverage(signal, result)
-	if windows < 2 {
+	if windows < 2 && !asked.reportSingleWindow {
 		return
 	}
-	metrics.RecordSignalScanCoverageRatio(signal, float64(read)/float64(windows))
+	if windows > 1 {
+		metrics.RecordSignalScanCoverageRatio(signal, float64(read)/float64(windows))
+	}
 	if results.ScanCoverage == nil {
 		results.ScanCoverage = make(map[string]string)
 	}

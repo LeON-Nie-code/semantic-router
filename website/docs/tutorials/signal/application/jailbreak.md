@@ -109,6 +109,12 @@ instructions and assistant replies are not read as attack evidence. It also
 reads what `global.router.routing_input` removes from the routing text, so a
 fake memory block or runtime-context turn cannot hide an attack.
 
+With [tool-turn hold](../../learning/protection#guard-checks-on-held-tool-turns),
+a request-stage jailbreak guard that sets `input.tool_results: true` scans
+the tool results added since the instruction that established the hold. A
+passing scan keeps the held decision and model. A guard decision that matches
+can refuse the request before generation dispatch.
+
 The question reads its whole input. An input longer than one of the
 deployment's `scan_window`s, a long pasted document or a long tool output, is
 read in overlapping windows, the tail first, then the head, then the middle by

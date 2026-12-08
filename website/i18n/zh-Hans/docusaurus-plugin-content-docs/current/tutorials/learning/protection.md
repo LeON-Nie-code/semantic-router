@@ -156,7 +156,7 @@ global:
 
 开启保持后，延续进行中工具循环的请求，会复用其防护键从给出该指令的请求中保持的决策和模型。当请求的最后一条消息是工具结果、其用户文本与工具结果一同发送，或最后一条助手消息调用了工具时，该请求即延续工具循环。在 `/v1/responses` 上，工具结果是 `function_call_output` 或 `custom_tool_call_output` 条目，调用是 `function_call` 或 `custom_tool_call` 条目，例如 Codex 的 `exec_command`、它在 namespace 中声明的 MCP 工具，以及 `apply_patch`。Codex 在调用之前发送的 reasoning 条目不会结束工具循环，指令是最后一个用户 message 条目。
 
-- **不调用决策模型。** 该轮次的请求阶段信号和决策的算法都不会运行。决策的插件、模型的回退和响应阶段守卫照常运行。
+- **复用路由。** Router 跳过决策模型调用、路由信号和决策算法。请求通过守卫检查后，决策的插件、模型回退和响应阶段守卫照常运行。
 - **新的指令就是新的决策。** 用户消息为新的请求照常评估，其决策可以与上一个不同。
 - **可追踪。** Replay 和 `x-vsr-trace` 记录 `action=hold_decision`，原因为 `tool_loop_continuation`，路由的选择方法为 `hold_decision`。
 
@@ -167,9 +167,15 @@ global:
 | 该键保持着来自同一用户轮次、为同一已认证用户做出的决策 | 一个轮次只复用它自己指令的决策，绝不复用其他键、其他轮次或其他用户的决策 |
 | 该决策仍在配方中，列出了被保持的模型，并在 `apply` 或 `bypass` 模式下选择模型 | 配置变更、路由动作或执行器算法会被重新评估 |
 | 被保持的模型能够服务该请求：其上下文窗口、能力以及配方的候选要求 | 超出模型能力的循环会被重新评估，并可转到适合它的决策 |
-| 配方决策使用的请求阶段规则都不读取工具结果（`input.tool_results`） | 针对工具输出的守卫会在每个工具轮次继续检查 |
+| 配方使用的请求阶段路由规则均不依赖工具结果 | 如果路由规则依赖工具结果，例如设置了 `input.tool_results: true` 的 `systemone` 信号，Router 需要完整评估才能选择路由 |
 
-被保持轮次的信号不会运行，因此其匹配信号的请求头和 Replay 的信号字段为空；其回答也不会写入响应缓存，因为响应缓存的 PII 检查没有运行。配方的 `authz` 绑定仍会运行。
+### 保持期间的工具轮次守卫检查 {#guard-checks-on-held-tool-turns}
+
+Router 只运行已配置为读取工具结果、且可独立决定是否拒绝的请求阶段[越狱](../signal/application/jailbreak)、[安全](../signal/application/safety)和 [PII](../signal/application/pii) 守卫。扫描覆盖当前指令下的工具结果，包括客户端一次提交的多个步骤。如果拒绝条件还依赖路由信号，或启用了此类守卫的请求随工具结果带来新的用户内容，则进行完整的请求评估。守卫沿用其部署的输入限制和扫描窗口。无法读取的结果按 `on_unscanned` 处理，扫描失败按 `on_unknown` 处理。
+
+工具结果通过检查后，Router 将请求发送给保持的模型，并返回 `x-vsr-ladder-move: hold`。如果守卫决策匹配，Router 会在向生成模型发送请求之前返回配置的拒绝回复。响应通过 `x-vsr-selected-decision` 标明守卫决策，并省略 `x-vsr-ladder-move`。Replay 记录评估过的守卫规则、结果和扫描覆盖情况。扫描耗时计入路由延迟。
+
+保持期间的轮次跳过响应缓存写入。配方的 `authz` 绑定仍会运行。
 
 ### 智能体会话路由 {#agent-session-routing}
 
@@ -424,7 +430,7 @@ Replay 的 `session_policy.switch_gate` 记录：
 
 被拒绝的救援保存在 `rescue_switch_gate` 中，与最终的主路径决定并列。没有发生切换时，不会编造门控判定。
 
-维护中的 `progress-gate` E2E 配置档通过 HTTP 覆盖请求采集、经过认证的幂等反馈、抑制、允许的切换、冷却、振荡和 Replay。它的专用部署不改变 `router-replay` 的测试。
+维护中的 `progress-gate` E2E 配置档通过 HTTP 覆盖请求采集、经过认证的幂等反馈、抑制、允许的切换、冷却、振荡和 Replay。它还验证通过守卫检查的工具轮次会保持路由，以及后续工具轮次可在发送给生成模型之前被守卫拒绝。
 
 ## 决策边界 {#decision-boundaries}
 

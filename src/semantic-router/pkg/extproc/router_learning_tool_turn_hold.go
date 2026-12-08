@@ -2,6 +2,7 @@ package extproc
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 
@@ -10,7 +11,9 @@ import (
 	"github.com/vllm-project/semantic-router/src/semantic-router/pkg/classification"
 	"github.com/vllm-project/semantic-router/src/semantic-router/pkg/config"
 	"github.com/vllm-project/semantic-router/src/semantic-router/pkg/decision"
+	"github.com/vllm-project/semantic-router/src/semantic-router/pkg/llmprotocol"
 	"github.com/vllm-project/semantic-router/src/semantic-router/pkg/observability/logging"
+	"github.com/vllm-project/semantic-router/src/semantic-router/pkg/observability/tracing"
 	"github.com/vllm-project/semantic-router/src/semantic-router/pkg/selection"
 	"github.com/vllm-project/semantic-router/src/semantic-router/pkg/sessiontelemetry"
 	"github.com/vllm-project/semantic-router/src/semantic-router/pkg/utils/entropy"
@@ -30,14 +33,15 @@ const (
 type toolTurnHold struct {
 	decision  *config.Decision
 	candidate config.ModelRef
+	guards    []config.Decision
 }
 
 // heldToolTurn reports the hold a request takes. Protection runs with
 // hold_decision_on_tool_turns, and the request continues an active tool loop
 // of the user turn whose decision its key holds, for the same user. The
 // decision is still the recipe's and lists the held model, which can serve
-// the request. A recipe whose rules read tool results is evaluated on every
-// turn, so a hold never skips a check of the loop's new content.
+// the request. Decisions that depend on tool results for routing are evaluated
+// normally; refusals based only on tool guards can be checked during a hold.
 func (r *OpenAIRouter) heldToolTurn(
 	originalModel string,
 	facts classification.ConversationFacts,
@@ -68,10 +72,36 @@ func (r *OpenAIRouter) heldToolTurn(
 	if !r.heldCandidateServes(ctx, held, candidate) {
 		return toolTurnHold{}, false
 	}
-	if classifier := r.classifierForRequest(ctx); classifier == nil || classifier.ReadsToolResults() {
+	classifier := r.classifierForRequest(ctx)
+	if classifier == nil {
 		return toolTurnHold{}, false
 	}
-	return toolTurnHold{decision: held, candidate: candidate}, true
+	guards, readsToolResults := classifier.HeldToolGuardDecisions(candidates)
+	if readsToolResults || (len(guards) != 0 && toolTurnHasUserContent(ctx.SemanticRequest)) {
+		return toolTurnHold{}, false
+	}
+	return toolTurnHold{decision: held, candidate: candidate, guards: guards}, true
+}
+
+// Text or media sent alongside tool results still needs the normal request
+// guards. The hold path scans only tool results.
+func toolTurnHasUserContent(request *llmprotocol.Request) bool {
+	if request == nil {
+		return true
+	}
+	return slices.ContainsFunc(currentToolTurn(request), func(message llmprotocol.Message) bool {
+		return message.Role == llmprotocol.RoleUser && message.WithToolResults && len(message.Content) != 0
+	})
+}
+
+func currentToolTurn(request *llmprotocol.Request) []llmprotocol.Message {
+	for index := len(request.Messages) - 1; index >= 0; index-- {
+		message := request.Messages[index]
+		if message.Role == llmprotocol.RoleUser && !message.WithToolResults {
+			return request.Messages[index+1:]
+		}
+	}
+	return request.Messages
 }
 
 // routerSessionSnapshotForKey reads protection state the way selection does:
@@ -131,10 +161,8 @@ func (r *OpenAIRouter) heldCandidateServes(ctx *RequestContext, held *config.Dec
 }
 
 // applyToolTurnHold routes a held tool turn: the held decision as if it had
-// matched, with its plugins, and the held model, without signals or the
-// decision's algorithm. The recipe's authz bindings still run, and the
-// answer is not offered to the response cache, since the turn's PII check
-// did not run.
+// matched, with its plugins and model. Authz and the tool guards still run,
+// and the answer is not written to the cache without the full PII check.
 func (r *OpenAIRouter) applyToolTurnHold(
 	hold toolTurnHold,
 	originalModel string,
@@ -145,9 +173,27 @@ func (r *OpenAIRouter) applyToolTurnHold(
 	if err := r.classifierForRequest(ctx).CheckAuthzFromHeaders(ctx.Headers); err != nil {
 		return "", 0, entropy.ReasoningDecision{}, "", err
 	}
-	ensureContextTokenCount(ctx, signalInput)
 	ctx.ResponseStage = responseStageInput(signalInput)
 	ctx.CacheWriteBypass = true
+	var refusal *decision.DecisionResult
+	if len(hold.guards) != 0 {
+		result, err := r.evaluateHeldToolGuards(ctx, originalModel, hold.guards)
+		if err != nil {
+			return "", 0, entropy.ReasoningDecision{}, "", err
+		}
+		refusal = result
+	}
+	ensureContextTokenCount(ctx, signalInput)
+	if refusal != nil {
+		r.recordRoutingLatency(ctx)
+		return r.finalizeDecisionEvaluation(refusal, originalModel, userContent, ctx)
+	}
+	if len(ctx.VSRGuardOverload) != 0 {
+		r.recordRoutingLatency(ctx)
+		ctx.RouterReplayPluginConfig = r.effectiveReplayConfigForRequest(ctx, hold.decision)
+		r.startRouterReplay(ctx, originalModel, "", hold.decision.Name)
+		return "", 0, entropy.ReasoningDecision{}, "", nil
+	}
 	ctx.toolTurnHold = &hold
 	observeDecisionIdentity(ctx, trace.SpanFromContext(ctx.TraceContext), hold.decision)
 	logging.ComponentEvent("extproc", "tool_turn_decision_held", map[string]interface{}{
@@ -156,6 +202,32 @@ func (r *OpenAIRouter) applyToolTurnHold(
 		"model":      hold.candidate.Model,
 	})
 	return r.finalizeDecisionEvaluation(&decision.DecisionResult{Decision: hold.decision}, originalModel, userContent, ctx)
+}
+
+func (r *OpenAIRouter) evaluateHeldToolGuards(ctx *RequestContext, originalModel string, guards []config.Decision) (*decision.DecisionResult, error) {
+	// Clients can replay multiple tool steps in one request. Read the whole
+	// tool cycle for the held instruction, including steps we may not have seen.
+	results := extractToolResultTexts(&llmprotocol.Request{Messages: currentToolTurn(ctx.SemanticRequest)})
+	if len(results.texts) == 0 && !results.incomplete {
+		return nil, nil
+	}
+	started := time.Now()
+	scanContext, span := tracing.StartSpan(selectionRequestContext(ctx), tracing.SpanSignalEvaluation)
+	scanContext, release := ctx.contextAdmission.signals(scanContext)
+	signals := r.classifierForRequest(ctx).EvaluateHeldToolGuards(scanContext, results.texts, results.incomplete, guards)
+	release()
+	r.applySignalResultsToContext(ctx, signals)
+	observeSignalEvidence(ctx, span)
+	tracing.EndSignalSpan(span, collectMatchedSignalRules(signals), 0, time.Since(started).Milliseconds(), false)
+	span.End()
+	observeRoutingStage(ctx, "signals", started)
+	if ctx.contextAdmission != nil && ctx.contextAdmission.finished() {
+		if refusal := r.contextAdmissionRefusal(ctx); refusal != nil {
+			return nil, refusal
+		}
+	}
+	result, _, err := r.runDecisionEngine(originalModel, ctx, signals, guards)
+	return result, err
 }
 
 // selectHeldCandidate selects the held model among the decision's eligible

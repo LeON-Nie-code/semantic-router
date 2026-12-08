@@ -111,12 +111,20 @@ type SafetyRule struct {
 	Labels      []string          `yaml:"labels,omitempty"`
 	Predicate   *NumericPredicate `yaml:"predicate,omitempty"`
 	Stage       string            `yaml:"stage,omitempty" jsonschema:"enum=request,enum=response"`
+	Input       SafetyRuleInput   `yaml:"input,omitempty"`
 	Deployment  string            `yaml:"deployment,omitempty"`
 	TimeoutMs   int               `yaml:"timeout_ms,omitempty"`
+	OnUnscanned string            `yaml:"on_unscanned,omitempty" jsonschema:"enum=best_effort,enum=match,enum=no_match,enum=unknown"`
+	OnUnknown   string            `yaml:"on_unknown,omitempty" jsonschema:"enum=match,enum=no_match"`
 	// MinCoverage is the share of its windows, 0 to 1, a rule that read
 	// only some of them must have read to decide on them; below it the rule
 	// is unknown. Zero, the default, decides on any share.
 	MinCoverage float64 `yaml:"min_coverage,omitempty" jsonschema:"minimum=0,maximum=1"`
+}
+
+// SafetyRuleInput opts a request-stage safety rule into reading tool results.
+type SafetyRuleInput struct {
+	ToolResults bool `yaml:"tool_results,omitempty"`
 }
 
 // PIIRule matches personal data the model locates in the request: a span of

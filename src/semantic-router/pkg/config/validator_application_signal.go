@@ -55,6 +55,9 @@ func validateApplicationRuleSpec(spec applicationRuleSpec) error {
 	default:
 		return fmt.Errorf("stage must be %s or %s", presets.StageRequest, presets.StageResponse)
 	}
+	if spec.signalType == SignalTypeSafety && spec.input.ToolResults && spec.stage == presets.StageResponse {
+		return fmt.Errorf("input.tool_results applies to a request-stage safety rule")
+	}
 	switch UnknownPolicy(spec.onUnknown) {
 	case "", RuleOnUnknownMatch, RuleOnUnknownNoMatch:
 	default:

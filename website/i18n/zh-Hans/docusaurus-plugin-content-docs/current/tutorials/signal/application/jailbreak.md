@@ -79,6 +79,8 @@ recipes:
 
 问题读取完整输入。超过部署一个 `scan_window` 的输入（很长的粘贴文档或工具输出）被切成相互重叠的窗口，先读结尾，再读开头，然后按二分读中间，因此任一时刻已读的窗口都分布在整个输入上。任何一个窗口发现攻击，整个输入即被标记，所以靠填充提示无法把攻击带过防护。如果一个拒绝请求的决策（`fast_response`）仅凭这条规则即匹配，发现攻击的窗口会结束扫描，请求立即被拒绝。参见[长输入](../../../system-one/deploy/performance.md#long-inputs)。
 
+启用[工具轮次保持](../../learning/protection#guard-checks-on-held-tool-turns)后，设置了 `input.tool_results: true` 的请求阶段越狱守卫会扫描建立保持状态的用户指令之后新增的工具结果。通过扫描后，继续使用保持的决策和模型。守卫决策匹配时，可以在向生成模型发送请求之前拒绝请求。
+
 ### 只读到部分输入时 {#when-only-part-of-the-input-was-read}
 
 如果信号的截止时间在所有窗口读完之前到达，且已读窗口中没有发现攻击，由 `on_unscanned` 决定：

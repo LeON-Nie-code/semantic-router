@@ -31,6 +31,7 @@ type SignalEvaluationInput struct {
 	SkipCompressionSignals   map[string]bool
 	ConversationFacts        ConversationFacts
 	RequestFacts             RequestFacts
+	heldToolGuard            bool
 }
 
 // EvaluateAllSignalsWithHeaders evaluates the selected recipe's signals,

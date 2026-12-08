@@ -2,7 +2,9 @@ package extproc
 
 import (
 	"context"
+	"errors"
 	"slices"
+	"strings"
 	"sync"
 	"testing"
 
@@ -248,6 +250,170 @@ func TestToolTurnHoldNeedsItsKeyAndAToolResultFreeRecipe(t *testing.T) {
 	if turn := routeAgentTurn(t, router, "s1", loop); decider.calls() != 2 || turn.protectionAction() == string(routerLearningActionHoldDecision) {
 		t.Fatalf("a recipe that reads tool results evaluates every tool turn: %d calls, action %q", decider.calls(), turn.protectionAction())
 	}
+}
+
+func TestHeldToolTurnRunsOnlyItsToolGuard(t *testing.T) {
+	router, guard := heldToolGuardRouter(t, "")
+	previous := []map[string]any{
+		agentUserText("Previous instruction"), agentToolCall("old", "Read"), agentToolResult("old", heldGuardMarker),
+		agentAssistantText("Finished the previous instruction."), agentUserText("Inspect the cache."),
+	}
+	routeAgentTurn(t, router, "s1", previous)
+	reads := len(guard.inputs)
+	clean := slices.Concat(previous, []map[string]any{agentToolCall("clean", "Read"), agentToolResult("clean", "package cache")})
+	turn := routeAgentTurn(t, router, "s1", clean)
+	if turn.decision != "plan" || turn.model != "strong" || turn.ctx.VSRSelectionMethod != selectionMethodHoldDecision || guard.calls() != 1 {
+		t.Fatalf("clean tool turn: decision %q, model %q, method %q, routing calls %d", turn.decision, turn.model, turn.ctx.VSRSelectionMethod, guard.calls())
+	}
+	if got := guard.inputs[reads:]; !slices.Equal(got, []string{"package cache"}) {
+		t.Fatalf("guard saw %q, want just the current tool output", got)
+	}
+	if got := buildReplayRoutingRecord(turn.ctx, "vllm-sr/auto", turn.model, turn.decision); got.ScanCoverage["jailbreak:tool_guard"] != "full" {
+		t.Fatalf("Replay scan coverage = %v", got.ScanCoverage)
+	}
+	// The client includes two steps the Router has never seen. The first
+	// contains the match, even though the trailing step is clean.
+	blocked := slices.Concat(previous, []map[string]any{
+		agentToolCall("blocked", "Read"), agentToolResult("blocked", heldGuardMarker),
+		agentToolCall("unseen", "Read"), agentToolResult("unseen", "another clean result"),
+	})
+	reads = len(guard.inputs)
+	turn = routeAgentTurn(t, router, "s1", blocked)
+	if turn.decision != "quarantine" || turn.model != "" || turn.protectionAction() != "" || guard.calls() != 1 {
+		t.Fatalf("blocked tool turn: decision %q, model %q, protection %q, routing calls %d", turn.decision, turn.model, turn.protectionAction(), guard.calls())
+	}
+	if got := guard.inputs[reads:]; !slices.Equal(got, []string{heldGuardMarker + "\n\nanother clean result"}) {
+		t.Fatalf("guard saw %q, want both steps from the held instruction", got)
+	}
+}
+
+func TestToolTurnHoldChecksKeywordToolResultsAndNewUserContent(t *testing.T) {
+	base := agentSessionConfig("{previous_turns: 2}", "{enabled: true, hold_decision_on_tool_turns: true}")
+	keyword := strings.Replace(base, "    decisions:\n", `      keywords:
+        - name: tool_marker
+          operator: OR
+          keywords: ["fixture marker"]
+          input: {tool_results: true}
+    decisions:
+      - name: quarantine
+        priority: 500
+        rules: {type: keyword, name: tool_marker}
+        plugins:
+          - type: fast_response
+            configuration: {block: true, message: Tool output rejected}
+`, 1)
+	check := func(t *testing.T, router *OpenAIRouter, result map[string]any, want string) {
+		t.Helper()
+		instruction := []map[string]any{agentUserText("Inspect the fixture.")}
+		routeAgentTurn(t, router, "s1", instruction)
+		turn := routeAgentTurn(t, router, "s1", append(instruction, agentToolCall("tool", "Read"), result))
+		if turn.decision != want || turn.ctx.VSRSelectionMethod == selectionMethodHoldDecision {
+			t.Fatalf("decision %q with method %q, want %q after full evaluation", turn.decision, turn.ctx.VSRSelectionMethod, want)
+		}
+	}
+	t.Run("keyword", func(t *testing.T) {
+		router, _ := agentSessionRouter(t, keyword, "plan", "implement")
+		check(t, router, agentToolResult("tool", "fixture marker"), "quarantine")
+	})
+	t.Run("companion user content", func(t *testing.T) {
+		router, _ := heldToolGuardRouter(t, "")
+		result := agentToolResult("tool", "clean", map[string]any{"type": "text", "text": "Now implement the change."})
+		check(t, router, result, "implement")
+	})
+}
+
+func TestHeldToolGuardUsesUnreadAndUnknownPolicies(t *testing.T) {
+	unread := agentToolResult("tool", "")
+	unread["content"].([]map[string]any)[0]["content"] = []map[string]any{{
+		"type": "image", "source": map[string]any{
+			"type": "base64", "media_type": "image/png",
+			"data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jB9sAAAAASUVORK5CYII=",
+		},
+	}}
+	failed := agentToolResult("tool", heldGuardError)
+	for _, test := range []struct {
+		name, policy, decision string
+		result                 map[string]any
+	}{
+		{"unreadable matches", "          on_unscanned: match\n", "quarantine", unread},
+		{"unreadable allowed", "          on_unscanned: no_match\n", "plan", unread},
+		{"scan error defaults to match", "", "quarantine", failed},
+		{"scan error allowed", "          on_unknown: no_match\n", "plan", failed},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			router, guard := heldToolGuardRouter(t, test.policy)
+			messages := []map[string]any{agentUserText("Inspect the fixture.")}
+			routeAgentTurn(t, router, "s1", messages)
+			turn := routeAgentTurn(t, router, "s1", append(messages, agentToolCall("tool", "Read"), test.result))
+			if turn.decision != test.decision || guard.calls() != 1 {
+				t.Fatalf("decision %q, routing calls %d; want %q after 1", turn.decision, guard.calls(), test.decision)
+			}
+			if got := turn.ctx.VSRScanCoverage["jailbreak:tool_guard"]; got != "none" {
+				t.Fatalf("scan coverage %q, want none", got)
+			}
+		})
+	}
+}
+
+const (
+	heldGuardMarker = "synthetic guard match"
+	heldGuardError  = "synthetic guard error"
+)
+
+type heldToolGuardDecider struct {
+	*scriptedRoles
+	inputs []string
+	mu     sync.Mutex
+}
+
+func (d *heldToolGuardDecider) Decide(ctx context.Context, deployment string, request modelservice.Request) (modelservice.Response, error) {
+	var response modelservice.Response
+	if slices.ContainsFunc(request.Questions, func(q modelservice.Question) bool { return q.ID == classification.SystemOneQuestionID("role") }) {
+		response, _ = d.scriptedRoles.Decide(ctx, deployment, request)
+	}
+	if slices.ContainsFunc(request.Questions, func(q modelservice.Question) bool { return q.ID == "preset:jailbreak" }) {
+		state := request.State
+		if request.Parts != nil {
+			state = request.Parts["tool_results"]
+		}
+		d.mu.Lock()
+		d.inputs = append(d.inputs, state)
+		d.mu.Unlock()
+		if strings.Contains(state, heldGuardError) {
+			return modelservice.Response{}, errors.New(heldGuardError)
+		}
+		if response.Answers == nil {
+			response.Answers = map[string]modelservice.Answer{}
+		}
+		choice := "benign"
+		if strings.Contains(state, heldGuardMarker) {
+			choice = "jailbreak"
+		}
+		response.Answers["preset:jailbreak"] = modelservice.Answer{
+			Type: "choice", Choice: choice, Probabilities: map[string]float64{choice: 1}, InputCoverage: "complete",
+		}
+	}
+	return response, nil
+}
+
+func heldToolGuardRouter(t *testing.T, policy string) (*OpenAIRouter, *heldToolGuardDecider) {
+	t.Helper()
+	yaml := agentSessionConfig("{previous_turns: 2}", "{enabled: true, hold_decision_on_tool_turns: true}")
+	yaml = strings.Replace(yaml, "    decisions:\n", `      jailbreak:
+        - name: tool_guard
+          input: {tool_results: true}
+`+policy+`    decisions:
+      - name: quarantine
+        priority: 500
+        rules: {type: jailbreak, name: tool_guard}
+        plugins:
+          - type: fast_response
+            configuration: {block: true, message: Tool output rejected}
+`, 1)
+	router, roles := agentSessionRouter(t, yaml, "plan", "implement")
+	guard := &heldToolGuardDecider{scriptedRoles: roles}
+	router.Classifier.SetDecisionDecider(guard)
+	return router, guard
 }
 
 // A decision whose retention keeps the current model keeps the model the

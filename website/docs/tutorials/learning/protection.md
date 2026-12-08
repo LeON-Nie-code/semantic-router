@@ -256,9 +256,10 @@ MCP tools it declares in a namespace, and `apply_patch`. The reasoning items
 Codex sends before its calls do not end a tool loop, and the instruction is
 the last user message item.
 
-- **No decision-model call.** The turn's request-stage signals and the
-  decision's algorithm do not run. The decision's plugins, the model's
-  fallbacks and its response-stage guards run as on any request.
+- **Routing is reused.** The Router skips the decision-model call, routing
+  signals and the decision's algorithm. If the request passes the guard
+  check, the decision's plugins, the model's fallbacks and its response-stage
+  guards run as on any request.
 - **A new instruction is a new decision.** A request whose user message is new
   is evaluated as usual, and its decision can differ from the last one.
 - **Traced.** Replay and `x-vsr-trace` record `action=hold_decision` with the
@@ -273,11 +274,30 @@ before:
 | The key holds a decision from the same user turn, made for the same authenticated user | a turn reuses its own instruction's decision, never another key's, turn's or user's |
 | The decision is still in the recipe, lists the held model, and selects a model in `apply` or `bypass` mode | a configuration change, a route action or an executor algorithm is evaluated again |
 | The held model can serve the request: its context window, its capabilities and the recipe's candidate requirements | a loop that outgrows its model is evaluated again, and can move to a decision that fits it |
-| No request-stage rule the recipe's decisions use reads tool results (`input.tool_results`) | a guard over tool output keeps checking every tool turn |
+| No request-stage routing rule used by the recipe depends on tool results | a routing rule such as a `systemone` signal with `input.tool_results: true` needs full evaluation to choose the route |
 
-A held turn's signals do not run, so its matched-signal headers and Replay's
-signal fields are empty, and its answer is not written to the response cache,
-whose PII check did not run. The recipe's `authz` bindings still run.
+### Guard checks on held tool turns
+
+The Router runs only the request-stage [jailbreak](../signal/application/jailbreak),
+[safety](../signal/application/safety) and [PII](../signal/application/pii)
+guards that opt in to tool results and drive a refusal on their own. It scans
+the tool results attached to the held instruction, including when a client
+sends several steps together. If a refusal also depends on routing signals,
+or the guarded request carries user content alongside the results, the Router
+evaluates the full request. Guards use their usual deployment limits and
+scan windows. Unreadable results follow
+`on_unscanned` and scan failures follow `on_unknown` where the rule supports
+those policies.
+
+If the results pass, the Router sends the request to the held model and
+returns `x-vsr-ladder-move: hold`. If a guard decision matches, the Router
+returns the configured refusal before generation dispatch. The response
+identifies the guard in `x-vsr-selected-decision` and omits
+`x-vsr-ladder-move`. Replay records the guard rules evaluated, their outcome
+and scan coverage. The scan counts toward routing latency.
+
+Held turns bypass response-cache writes. The recipe's `authz` bindings still
+run.
 
 ### Agent-session routing
 
@@ -630,8 +650,8 @@ main-path decision. A non-switch does not invent a gate verdict.
 
 The maintained `progress-gate` E2E profile exercises request capture, authenticated
 idempotent feedback, suppression, allowed switches, cooldown, oscillation, and
-Replay over HTTP. Its dedicated deployment leaves `router-replay` tests
-unchanged.
+Replay over HTTP. It also checks that a clean tool turn holds its route and
+that a guard refuses a later tool turn before generation dispatch.
 
 ## Decision Boundaries
 

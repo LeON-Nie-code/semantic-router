@@ -6904,16 +6904,44 @@
             "response"
           ]
         },
+        "input": {
+          "$ref": "#/$defs/SafetyRuleInput"
+        },
         "deployment": {
           "type": "string"
         },
         "timeout_ms": {
           "type": "integer"
         },
+        "on_unscanned": {
+          "type": "string",
+          "enum": [
+            "best_effort",
+            "match",
+            "no_match",
+            "unknown"
+          ]
+        },
+        "on_unknown": {
+          "type": "string",
+          "enum": [
+            "match",
+            "no_match"
+          ]
+        },
         "min_coverage": {
           "type": "number",
           "maximum": 1,
           "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "SafetyRuleInput": {
+      "properties": {
+        "tool_results": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false,

@@ -153,6 +153,7 @@ func assertReferenceConfigApplicationRuleCoverage(t testingT, signals map[string
 	}
 	for key, input := range map[string]reflect.Type{
 		"jailbreak":      reflect.TypeOf(JailbreakRuleInput{}),
+		"safety":         reflect.TypeOf(SafetyRuleInput{}),
 		"pii":            reflect.TypeOf(PIIRuleInput{}),
 		"turn_relation":  reflect.TypeOf(TurnRelationRuleInput{}),
 		"user_feedbacks": reflect.TypeOf(UserFeedbackRuleInput{}),

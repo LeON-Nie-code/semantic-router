@@ -81,6 +81,7 @@ func (c *Classifier) buildApplicationSignalDispatchers(input SignalEvaluationInp
 		request: textForSignal(systemOneQuestionText), history: input.PriorUserMessages, turns: facts.Turns,
 		toolResults: input.ToolResultTexts, toolResultsIncomplete: input.ToolResultScanIncomplete,
 		images: facts.Images, videos: facts.Videos,
+		heldToolGuard: input.heldToolGuard,
 	}
 	guard := reading
 	guard.request = safetyText(reading.request, facts.RoutingInput)

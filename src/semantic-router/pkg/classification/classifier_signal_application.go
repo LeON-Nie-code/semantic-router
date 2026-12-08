@@ -37,7 +37,15 @@ func (c *Classifier) evaluateApplicationSignals(
 	var rules []askedRule
 	for _, rule := range c.applicationRules {
 		if rule.Type == signalType && rule.Rule.EffectiveStage() == config.SystemOneStageRequest && signalRuleUsed(usedSignals, signalType, rule.Rule.Name) {
-			rules = append(rules, applicationAsked(rule))
+			asked := applicationAsked(rule)
+			if reading.heldToolGuard {
+				readRequest := false
+				asked.rule.Input = config.SystemOneInput{
+					Request: &readRequest, ToolResults: true, MaxStateBytes: rule.Rule.Input.MaxStateBytes,
+				}
+				asked.reportSingleWindow = true
+			}
+			rules = append(rules, asked)
 		}
 	}
 	if len(rules) == 0 {

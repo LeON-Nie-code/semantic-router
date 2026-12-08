@@ -36,6 +36,7 @@ Every response of the routing pipeline carries the headers that apply to it: ans
 | `x-vsr-selected-recipe` | v0.4 | Recipe the effective entrypoint selected; omitted for concrete backend models. |
 | `x-vsr-selected-decision` | v0.1 | Decision the decision engine selected; omitted when no decision matched. |
 | `x-vsr-selected-model` | v0.1 | Model alias the Router selected. |
+| `x-vsr-ladder-move` | v0.5 | `hold` on a tool turn that reused its instruction's routing decision and model. |
 | `x-vsr-replay-id` | v0.2 | Router Replay record id, when the record was persisted. |
 | `x-vsr-cost` | v0.4 | The provider's own charge for the call when its usage reports one (`total_cost`), else the usage priced with the served model's configured pricing; buffered responses and Looper answers only. A Looper answer's cost is the sum of its calls, when every one has a price. |
 | `x-vsr-cost-currency` | v0.4 | Currency of `x-vsr-cost`, from `pricing.currency` (USD when unset); a billed cost is read in that currency. |

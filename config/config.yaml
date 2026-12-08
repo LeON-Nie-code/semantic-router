@@ -532,6 +532,10 @@ recipes:
           description: Content risk, independent of prompt attacks.
           predicate:
             gte: 0.52
+          input:
+            tool_results: false
+          on_unscanned: best_effort
+          on_unknown: no_match
           # A long input read only in part decides on the windows read once
           # they are a quarter of them; below that the rule is unknown.
           min_coverage: 0.25

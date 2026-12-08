@@ -136,7 +136,23 @@ func (c *Classifier) evaluateBaseSignals(input SignalEvaluationInput, signalScop
 	default:
 		usedSignals = c.getUsedSignals()
 	}
+	return c.evaluateSignalsByUsage(input, usedSignals)
+}
 
+// EvaluateHeldToolGuards runs the request-stage tool guards without invoking
+// routing signals, and records even single-window coverage for Replay.
+func (c *Classifier) EvaluateHeldToolGuards(ctx context.Context, texts []string, incomplete bool, guards []config.Decision) *SignalResults {
+	used := make(map[string]bool)
+	for _, guard := range guards {
+		c.analyzeRuleCombination(guard.Rules, used)
+	}
+	return c.evaluateSignalsByUsage(SignalEvaluationInput{
+		ToolResultTexts: texts, ToolResultScanIncomplete: incomplete, heldToolGuard: true,
+		RequestFacts: RequestFacts{Context: ctx},
+	}, used)
+}
+
+func (c *Classifier) evaluateSignalsByUsage(input SignalEvaluationInput, usedSignals map[string]bool) *SignalResults {
 	boundedText := textForSignalFunc(input.Text, input.UncompressedText, input.SkipCompressionSignals)
 	textForSignal := func(signalType string) string {
 		// The systemone and application signals ask the decision model,

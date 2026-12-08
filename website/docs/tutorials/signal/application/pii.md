@@ -98,6 +98,11 @@ bring back sets `input.request: false` with `input.tool_results: true`, as
 out the current turn with what `routing_input` removed from it. Such a rule is
 not asked, and does not match, before the request has a tool result.
 
+With [tool-turn hold](../../learning/protection#guard-checks-on-held-tool-turns),
+a PII guard that opts in to tool results scans the results added since the
+instruction that established the hold. The usual coverage and refusal policies
+apply to this scan.
+
 It reads its whole input. An input longer than one of the deployment's
 `scan_window`s is read in overlapping windows, the tail first, then the head,
 then the middle by halves, and every window's spans count, at their places in

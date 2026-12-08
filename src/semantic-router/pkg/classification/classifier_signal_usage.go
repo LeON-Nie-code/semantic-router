@@ -36,20 +36,60 @@ func (c *Classifier) getUsedSignalsForDecisions(decisions []config.Decision) map
 	return usedSignals
 }
 
-// ReadsToolResults reports whether a request-stage rule this profile's
-// decisions use reads the request's tool results: a systemone rule, or a
-// jailbreak or pii rule, with input.tool_results.
-func (c *Classifier) ReadsToolResults() bool {
-	used := c.getUsedSignals()
+// HeldToolGuardDecisions selects refusals that can be evaluated with just the
+// recipe's tool-result guards. Any other decision that reads a tool result
+// needs the normal routing pass, including one that uses a guard to pick a model.
+func (c *Classifier) HeldToolGuardDecisions(candidates []config.Decision) (guards []config.Decision, needsRouting bool) {
+	guardSignals := make(map[string]bool)
+	for _, rule := range c.applicationRules {
+		if toolResultApplicationRule(rule) && guardScanned(applicationAsked(rule)) {
+			guardSignals[strings.ToLower(signalConfidenceKey(rule.Type, rule.Rule.Name))] = true
+		}
+	}
+
+	var routing []config.Decision
+	references := make(map[string]bool)
+	for _, candidate := range candidates {
+		if candidate.GetFastResponseConfig() != nil && !candidate.Rules.IsCatchAll() {
+			clear(references)
+			c.analyzeRuleCombination(candidate.Rules, references)
+			if onlyGuardSignals(references, guardSignals) {
+				guards = append(guards, candidate)
+				continue
+			}
+		}
+		routing = append(routing, candidate)
+	}
+	return guards, c.routingReadsToolResults(c.getUsedSignalsForDecisions(routing))
+}
+
+func onlyGuardSignals(references, guards map[string]bool) bool {
+	for key := range references {
+		if !guards[key] {
+			return false
+		}
+	}
+	return len(references) > 0
+}
+
+func toolResultApplicationRule(rule config.ApplicationRule) bool {
+	return rule.Rule.EffectiveStage() == config.SystemOneStageRequest && rule.Rule.Input.ToolResults
+}
+
+func (c *Classifier) routingReadsToolResults(used map[string]bool) bool {
+	for _, rule := range c.Config.KeywordRules {
+		if rule.Input.ToolResults && signalRuleUsed(used, config.SignalTypeKeyword, rule.Name) {
+			return true
+		}
+	}
 	for _, rule := range c.Config.SystemOneRules {
 		if rule.EffectiveStage() == config.SystemOneStageRequest && rule.Input.ToolResults &&
 			signalRuleUsed(used, config.SignalTypeSystemOne, rule.Name) {
 			return true
 		}
 	}
-	for _, rule := range c.Config.ApplicationRules() {
-		if rule.Rule.EffectiveStage() == config.SystemOneStageRequest && rule.Rule.Input.ToolResults &&
-			signalRuleUsed(used, rule.Type, rule.Rule.Name) {
+	for _, rule := range c.applicationRules {
+		if toolResultApplicationRule(rule) && signalRuleUsed(used, rule.Type, rule.Rule.Name) {
 			return true
 		}
 	}

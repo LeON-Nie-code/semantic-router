@@ -232,6 +232,9 @@ export const X_VSR_KV_MAPPER_ID = 'x-vsr-kv-mapper-id'
 /** Address of the pod that holds the source model's KV cache. Surface: internal. */
 export const X_VSR_KV_SOURCE_POD = 'x-vsr-kv-source-pod'
 
+/** `hold` on a tool turn that reused its instruction's routing decision and model. Surface: public. */
+export const X_VSR_LADDER_MOVE = 'x-vsr-ladder-move'
+
 /** Listener an Envoy gateway received the request on; the generated Envoy listener sets it ahead of ext_proc, replacing a client's value, and the Router applies that listener's `apis`. The standalone gateway ignores it. Surface: internal. */
 export const X_VSR_LISTENER = 'x-vsr-listener'
 

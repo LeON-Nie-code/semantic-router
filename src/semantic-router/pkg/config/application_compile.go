@@ -76,10 +76,11 @@ type applicationRuleSpec struct {
 }
 
 // failsClosed reports whether the compiled rule matches when its deployment
-// gives no answer: a request-stage jailbreak or pii rule unless its
-// on_unknown is no_match.
+// gives no answer. Jailbreak, PII and tool-reading safety rules match unknown
+// by default. Other safety rules can opt in with on_unknown: match.
 func (spec applicationRuleSpec) failsClosed() bool {
-	guard := spec.signalType == SignalTypeJailbreak || spec.signalType == SignalTypePII
+	guard := spec.signalType == SignalTypeJailbreak || spec.signalType == SignalTypePII ||
+		spec.signalType == SignalTypeSafety && (spec.input.ToolResults || spec.onUnknown == string(RuleOnUnknownMatch))
 	return guard && spec.stage != SystemOneStageResponse && spec.onUnknown != string(RuleOnUnknownNoMatch)
 }
 
@@ -148,7 +149,8 @@ func (c *RouterConfig) applicationRuleSpecs() []applicationRuleSpec {
 		specs = append(specs, applicationRuleSpec{
 			signalType: SignalTypeSafety, preset: preset, stage: r.EffectiveStage(), name: r.Name,
 			description: r.Description, deployment: r.Deployment, labels: r.Labels, predicate: r.Predicate,
-			onUnscanned: SystemOneUnscannedBestEffort, minCoverage: r.MinCoverage, timeoutMs: r.TimeoutMs,
+			input:       SystemOneInput{ToolResults: r.Input.ToolResults},
+			onUnscanned: cmp.Or(r.OnUnscanned, SystemOneUnscannedBestEffort), onUnknown: r.OnUnknown, minCoverage: r.MinCoverage, timeoutMs: r.TimeoutMs,
 		})
 	}
 	for _, r := range c.PIIRules {
