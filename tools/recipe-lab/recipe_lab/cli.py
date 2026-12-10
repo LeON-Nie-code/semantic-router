@@ -44,6 +44,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from decimal import Decimal
 from pathlib import Path
 from typing import NoReturn
 
@@ -4237,10 +4238,44 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="ANTHROPIC_SMALL_FAST_MODEL alias",
     )
-    p_run_agentic.add_argument(
+    credential_group = p_run_agentic.add_mutually_exclusive_group()
+    credential_group.add_argument(
         "--api-key",
-        default="recipe-lab-dummy",
+        default=None,
         help="ANTHROPIC_API_KEY value handed to the client",
+    )
+    credential_group.add_argument(
+        "--api-key-env",
+        default=None,
+        metavar="ENV",
+        help="read ANTHROPIC_API_KEY from this environment variable",
+    )
+    p_run_agentic.add_argument(
+        "--max-budget-usd",
+        type=Decimal,
+        default=None,
+        metavar="DECIMAL",
+        help="Claude Code maximum USD budget for each task",
+    )
+    p_run_agentic.add_argument(
+        "--request-id-prefix",
+        default="",
+        help="prefix injected x-request-id values with this run-scoped namespace",
+    )
+    p_run_agentic.add_argument(
+        "--disable-slash-commands",
+        action="store_true",
+        help="disable Claude Code skills and slash commands",
+    )
+    p_run_agentic.add_argument(
+        "--system-prompt",
+        default=None,
+        help="replace Claude Code's default system prompt",
+    )
+    p_run_agentic.add_argument(
+        "--tools",
+        default=None,
+        help="comma-separated built-in Claude Code tools to expose",
     )
     p_run_agentic.add_argument(
         "--max-turns",

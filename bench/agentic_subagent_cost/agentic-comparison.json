@@ -1,0 +1,181 @@
+{
+  "schema": "recipe-lab-agentic-subagent-cost-v1",
+  "scenario": {
+    "seed": 5362,
+    "task_count": 3,
+    "trials": 2,
+    "planned_pair_count": 6,
+    "study_tasks_file_sha256": "214cf55df2a44df2",
+    "parent_model": "claude-sonnet-5-5",
+    "control_subagent_model": "claude-sonnet-5-5",
+    "treatment_subagent_model": "claude-haiku-5-5",
+    "control_target_hash": "d27399a3d529a195",
+    "treatment_target_hash": "238e99ca93e11d58"
+  },
+  "list_price_cost_ratio": 0.39188986438790446,
+  "list_price_cost_ratio_ci": [
+    0.12037515760165307,
+    0.5385902013833206
+  ],
+  "paired_tasks": [
+    {
+      "instance_id": "mwaskom__seaborn-3069",
+      "trial": "01",
+      "control_success": true,
+      "treatment_success": true,
+      "control_cost": 0.5972896,
+      "treatment_cost": 0.2448746,
+      "control_list_price": 1.024396,
+      "treatment_list_price": 0.37941250000000004,
+      "control_wall_s": 219.7,
+      "treatment_wall_s": 213.6,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    },
+    {
+      "instance_id": "mwaskom__seaborn-3069",
+      "trial": "02",
+      "control_success": true,
+      "treatment_success": true,
+      "control_cost": 0.5826131,
+      "treatment_cost": 0.33970982,
+      "control_list_price": 1.019528,
+      "treatment_list_price": 0.5170785999999999,
+      "control_wall_s": 191.3,
+      "treatment_wall_s": 418.1,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    },
+    {
+      "instance_id": "pydata__xarray-3677",
+      "trial": "01",
+      "control_success": true,
+      "treatment_success": true,
+      "control_cost": 0.45714639999999995,
+      "treatment_cost": 0.054234500000000005,
+      "control_list_price": 0.76555,
+      "treatment_list_price": 0.0939835,
+      "control_wall_s": 156.6,
+      "treatment_wall_s": 91.7,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "verified": 1
+      }
+    },
+    {
+      "instance_id": "pydata__xarray-3677",
+      "trial": "02",
+      "control_success": true,
+      "treatment_success": true,
+      "control_cost": 0.1477829,
+      "treatment_cost": 0.254970985,
+      "control_list_price": 0.27455599999999997,
+      "treatment_list_price": 0.4662074,
+      "control_wall_s": 81.4,
+      "treatment_wall_s": 142.4,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "verified": 1
+      }
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7571",
+      "trial": "02",
+      "control_success": true,
+      "treatment_success": true,
+      "control_cost": 0.5159909000000001,
+      "treatment_cost": 0.06478293500000001,
+      "control_list_price": 0.913696,
+      "treatment_list_price": 0.1099863,
+      "control_wall_s": 174.7,
+      "treatment_wall_s": 110.8,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    }
+  ],
+  "excluded_pairs": [
+    {
+      "instance_id": "pytest-dev__pytest-7571",
+      "trial": "01",
+      "control": "delegation evidence ineligible",
+      "treatment": null
+    }
+  ],
+  "aggregates": {
+    "n_pairs": 5,
+    "success_delta": 0.0,
+    "success_delta_ci": [
+      0.0,
+      0.0
+    ],
+    "cost_ratio": 0.4166217399870281,
+    "cost_ratio_ci": [
+      0.12555053780987224,
+      0.5111431782193391
+    ],
+    "list_price_cost_ratio": 0.39188986438790446,
+    "list_price_cost_ratio_ci": [
+      0.12037515760165307,
+      0.5385902013833206
+    ],
+    "wall_time_ratio": 1.185625834648537,
+    "wall_time_ratio_ci": [
+      0.6342301087578707,
+      1.5369829683698297
+    ],
+    "cost_per_solved_control": 0.46016458,
+    "cost_per_solved_treatment": 0.191714568
+  },
+  "recommendation": {
+    "cost_savings_eligible": true,
+    "rework_acceptable": true,
+    "study_conclusive": false,
+    "success_non_inferior": true,
+    "planned_pairs_complete": false,
+    "default_routing_safe": false
+  },
+  "total_delegations_control": 5,
+  "total_delegations_treatment": 5,
+  "total_types_control": {
+    "general-purpose": 5
+  },
+  "total_types_treatment": {
+    "general-purpose": 5
+  },
+  "total_verdicts_control": {
+    "unknown": 5
+  },
+  "total_verdicts_treatment": {
+    "unknown": 3,
+    "verified": 2
+  },
+  "qualified_builder_verdicts_control": {
+    "unknown": 5
+  },
+  "qualified_builder_verdicts_treatment": {
+    "unknown": 3,
+    "verified": 2
+  },
+  "missing_planned_pairs": [
+    {
+      "instance_id": "pytest-dev__pytest-7571",
+      "trial": "01"
+    }
+  ]
+}

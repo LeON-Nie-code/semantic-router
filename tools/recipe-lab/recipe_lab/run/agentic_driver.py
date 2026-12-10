@@ -28,8 +28,10 @@ parameters - the pilot's hard-coded values are only defaults.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -37,6 +39,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
+from collections.abc import Mapping
 from contextlib import ExitStack
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path, PureWindowsPath
@@ -73,6 +76,24 @@ HOP_BY_HOP = {
 SESSION_HEADER = "x-claude-code-session-id"  # fallback: the neutral header
 AGENT_HEADER = "x-claude-code-agent-id"
 REQUEST_ID_HEADER = "x-request-id"
+
+
+def resolve_api_key(
+    api_key: str | None,
+    api_key_env: str | None,
+    environ: Mapping[str, str],
+) -> str:
+    """Resolve the client credential without putting it in command arguments."""
+    if api_key is not None and api_key_env is not None:
+        raise ContractError("--api-key and --api-key-env are mutually exclusive")
+    if api_key_env is not None:
+        value = environ.get(api_key_env)
+        if not value:
+            raise ContractError(
+                f"environment variable {api_key_env!r} is not set or empty"
+            )
+        return value
+    return api_key if api_key is not None else "recipe-lab-dummy"
 
 
 class HeaderForwardProxy:
@@ -116,7 +137,12 @@ class HeaderForwardProxy:
                     for name, value in self.headers.items()
                     if name.lower() not in HOP_BY_HOP
                 }
-                if not any(name.lower() == REQUEST_ID_HEADER for name in headers):
+                if outer.request_id_prefix:
+                    for name in list(headers):
+                        if name.lower() == REQUEST_ID_HEADER:
+                            del headers[name]
+                    headers[REQUEST_ID_HEADER] = request_id
+                elif not any(name.lower() == REQUEST_ID_HEADER for name in headers):
                     headers[REQUEST_ID_HEADER] = request_id
                 request = urllib.request.Request(
                     outer.target + self.path,
@@ -146,6 +172,13 @@ class HeaderForwardProxy:
                     record,
                     status=status,
                     model_usage=self._pick(response_headers, "x-vsr-model-usage"),
+                    selected_model=self._pick(response_headers, "x-vsr-selected-model"),
+                    selected_decision=self._pick(
+                        response_headers, "x-vsr-selected-decision"
+                    ),
+                    cost_usd=self._pick(response_headers, "x-vsr-cost"),
+                    cost_currency=self._pick(response_headers, "x-vsr-cost-currency"),
+                    cost_source=self._pick(response_headers, "x-vsr-cost-source"),
                 )
                 self.send_response(status)
                 for name, value in response_headers:
@@ -209,11 +242,13 @@ class HeaderForwardProxy:
         session = lowered.get(SESSION_HEADER) or lowered.get("x-session-id")
         agent = lowered.get(AGENT_HEADER)
         client_request_id = lowered.get(REQUEST_ID_HEADER)
+        agent_type = lowered.get("x-claude-code-agent-type")
+        request_class = lowered.get("x-claude-code-request-class")
         with self._lock:
             self._seq += 1
             if client_request_id:
-                request_id = client_request_id
-                injected = False
+                request_id = f"{self.request_id_prefix}{client_request_id}"
+                injected = bool(self.request_id_prefix)
             else:
                 request_id = (
                     f"{self.request_id_prefix}{task or 'untagged'}-{self._seq:04d}"
@@ -229,6 +264,8 @@ class HeaderForwardProxy:
                 "path": path,
                 "has_body": has_body,
                 "ts": time.time(),
+                "agent_type": agent_type,
+                "request_class": request_class,
             }
             self._records.append(record)
             self._append_journal(record)
@@ -241,11 +278,21 @@ class HeaderForwardProxy:
         status: int | None,
         error: str | None = None,
         model_usage: str | None = None,
+        selected_model: str | None = None,
+        selected_decision: str | None = None,
+        cost_usd: str | None = None,
+        cost_currency: str | None = None,
+        cost_source: str | None = None,
     ) -> None:
         with self._lock:
             record["response_status"] = status
             record["response_error"] = error
             record["model_usage"] = model_usage
+            record["selected_model"] = selected_model
+            record["selected_decision"] = selected_decision
+            record["cost_usd"] = cost_usd
+            record["cost_currency"] = cost_currency
+            record["cost_source"] = cost_source
             self._append_journal(record)
 
     def _append_journal(self, record: dict[str, Any]) -> None:
@@ -301,6 +348,102 @@ def prepare_repo(
     if code != 0:
         return "checkout_failed", log
     return "ready", ""
+
+
+def archive_claude_transcripts(
+    config_dir: Path, session_ids: list[str], destination: Path
+) -> dict[str, Any]:
+    """Archive Claude transcripts from isolated config to destination.
+
+    For each session, copies the parent JSONL and subagent directory if present.
+    Returns a manifest with file hashes. Missing transcripts are recorded as
+    'missing' status without failing.
+    """
+    config_dir = config_dir.resolve()
+    destination.mkdir(parents=True, exist_ok=True)
+    manifest = {"sessions": []}
+
+    for session_id in session_ids:
+        session_entry = {"session_id": session_id, "files": []}
+        if Path(session_id).name != session_id:
+            session_entry["status"] = "error"
+            session_entry["error"] = "invalid session id"
+            manifest["sessions"].append(session_entry)
+            continue
+
+        parent_candidates = sorted(
+            path
+            for path in (config_dir / "projects").glob(f"*/{session_id}.jsonl")
+            if path.is_file()
+        )
+        direct_parent = config_dir / f"{session_id}.jsonl"
+        if direct_parent.is_file():
+            parent_candidates.append(direct_parent)
+        if len(parent_candidates) > 1:
+            session_entry["status"] = "error"
+            session_entry["error"] = "multiple parent transcripts found"
+            manifest["sessions"].append(session_entry)
+            continue
+        parent_jsonl = parent_candidates[0] if parent_candidates else direct_parent
+
+        if not parent_jsonl.exists():
+            session_entry["status"] = "missing"
+            session_entry["error"] = f"parent transcript not found: {session_id}.jsonl"
+            manifest["sessions"].append(session_entry)
+            continue
+
+        session_entry["status"] = "archived"
+        files_to_copy = [(parent_jsonl, Path(f"{session_id}.jsonl"))]
+
+        # Check for subagent directory
+        subagent_dir = config_dir / session_id / "subagents"
+        if not subagent_dir.exists() and parent_jsonl.parent != config_dir:
+            subagent_dir = parent_jsonl.parent / session_id / "subagents"
+        if subagent_dir.exists() and subagent_dir.is_dir():
+            for child_jsonl in subagent_dir.glob("*.jsonl"):
+                files_to_copy.append(
+                    (
+                        child_jsonl,
+                        Path(session_id) / "subagents" / child_jsonl.name,
+                    )
+                )
+
+        # Copy files with path validation and hash
+        for src_path, relative_path in files_to_copy:
+            # Validate no path traversal (resolve both paths to catch symlink escapes)
+            try:
+                resolved_src = src_path.resolve()
+                resolved_config = config_dir.resolve()
+                resolved_src.relative_to(resolved_config)
+            except ValueError:
+                session_entry["status"] = "error"
+                session_entry["error"] = f"path escape detected: {src_path}"
+                continue
+
+            dest_path = destination / relative_path
+            dest_path.parent.mkdir(parents=True, exist_ok=True)
+
+            # Copy with 0600 mode
+            shutil.copy2(src_path, dest_path)
+            dest_path.chmod(0o600)
+
+            # Compute sha256
+            sha256 = hashlib.sha256()
+            with src_path.open("rb") as f:
+                for chunk in iter(lambda: f.read(65536), b""):
+                    sha256.update(chunk)
+
+            session_entry["files"].append(
+                {
+                    "path": str(relative_path),
+                    "sha256": sha256.hexdigest(),
+                    "size": src_path.stat().st_size,
+                }
+            )
+
+        manifest["sessions"].append(session_entry)
+
+    return manifest
 
 
 def build_client_env(
@@ -422,7 +565,7 @@ def run_task(
 ) -> dict[str, Any]:
     """Drive one task end to end; resumable (an existing result is kept)."""
     inst = str(task["instance_id"])
-    out = Path(args.out)
+    out = Path(args.out).resolve()
     results_dir = out / "results"
     results_dir.mkdir(parents=True, exist_ok=True)
     result_path = results_dir / f"{inst}.json"
@@ -460,6 +603,11 @@ def run_task(
             raise ContractError(f"could not reset interrupted checkout: {detail}")
     proxy.begin_task(inst)
     prompt = GUIDANCE.format(repo=task["repo"], problem=task["problem_statement"])
+
+    # Create isolated Claude config directory for this task
+    config_dir = out / "claude-config" / inst
+    config_dir.mkdir(parents=True, exist_ok=True)
+
     env = dict(getattr(args, "client_base_env", os.environ))
     env.update(
         build_client_env(
@@ -471,6 +619,9 @@ def run_task(
             extra_env=list(args.env or []),
         )
     )
+    env["CLAUDE_CONFIG_DIR"] = str(config_dir)
+    env["CLAUDE_CODE_GATEWAY_HINT_HEADERS"] = "1"
+
     cmd = [
         args.claude_bin,
         "-p",
@@ -481,6 +632,14 @@ def run_task(
         str(args.max_turns),
         "--dangerously-skip-permissions",
     ]
+    if args.max_budget_usd is not None:
+        cmd.extend(["--max-budget-usd", str(args.max_budget_usd)])
+    if getattr(args, "disable_slash_commands", False):
+        cmd.append("--disable-slash-commands")
+    if getattr(args, "system_prompt", None):
+        cmd.extend(["--system-prompt", args.system_prompt])
+    if getattr(args, "tools", None):
+        cmd.extend(["--tools", args.tools])
     repo_dir = out / "tasks" / inst
     started = time.time()
     try:
@@ -503,13 +662,19 @@ def run_task(
     elapsed = round(time.time() - started, 1)
     journal = proxy.end_task()
 
+    # Archive transcripts after client completes
+    sessions = sorted({r["session_header"] for r in journal if r.get("session_header")})
+    transcript_dest = out / "transcripts" / inst
+    transcript_manifest = archive_claude_transcripts(
+        config_dir, sessions, transcript_dest
+    )
+
     try:
         claude = json.loads(stdout)
         if not isinstance(claude, dict):
             claude = {"raw": str(claude)[-4000:]}
     except json.JSONDecodeError:
         claude = {"raw": stdout[-4000:]}
-    sessions = sorted({r["session_header"] for r in journal if r.get("session_header")})
     result = {
         "instance_id": inst,
         "status": "done",
@@ -519,11 +684,36 @@ def run_task(
         "claude": claude,
         "model_patch": git_patch(repo_dir, str(task["base_commit"])),
         "session_ids": sessions,
+        "transcript_manifest": transcript_manifest,
         "stderr_tail": stderr,
     }
     atomic_write(
         result_path, json.dumps(result, ensure_ascii=False, indent=1).encode("utf-8")
     )
+
+    # Write combined transcript manifest for all tasks
+    all_sessions = []
+    for result_file in sorted(results_dir.glob("*.json")):
+        try:
+            task_result = json.loads(result_file.read_text(encoding="utf-8"))
+            if task_result.get("transcript_manifest"):
+                # Flatten: add instance_id to each session entry
+                for session in task_result["transcript_manifest"]["sessions"]:
+                    session_with_inst = {"instance_id": task_result["instance_id"]}
+                    session_with_inst.update(session)
+                    all_sessions.append(session_with_inst)
+        except (json.JSONDecodeError, KeyError):
+            pass
+
+    manifest_path = out / "transcripts" / "manifest.json"
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    atomic_write(
+        manifest_path,
+        json.dumps({"sessions": all_sessions}, ensure_ascii=False, indent=1).encode(
+            "utf-8"
+        ),
+    )
+
     return result
 
 
@@ -633,6 +823,11 @@ def task_result_rows(run_dir: str | Path) -> list[dict[str, Any]]:
 
 def run_driver(args: Any) -> int:
     """The ``run-agentic`` command body."""
+    if args.max_budget_usd is not None and (
+        not args.max_budget_usd.is_finite() or args.max_budget_usd <= 0
+    ):
+        raise ContractError("--max-budget-usd must be a positive finite decimal")
+    args.api_key = resolve_api_key(args.api_key, args.api_key_env, os.environ)
     tasks = load_tasks(args.tasks, args.only)
     if not tasks:
         print("no tasks matched", file=sys.stderr)
@@ -650,7 +845,11 @@ def run_driver(args: Any) -> int:
         else:
             if (out / "retry-manifest.json").exists():
                 raise ContractError("this run requires its original --retry-policy")
-            proxy = HeaderForwardProxy(args.target, out / "requests")
+            proxy = HeaderForwardProxy(
+                args.target,
+                out / "requests",
+                request_id_prefix=getattr(args, "request_id_prefix", ""),
+            )
             proxy.start()
             stack.callback(proxy.stop)
 

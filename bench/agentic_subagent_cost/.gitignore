@@ -1,0 +1,7 @@
+# Run artifacts, raw transcripts, and intermediate execution state
+runs/
+transcripts/*
+!transcripts/manifest.json
+*.patch
+*.diff
+workbooks/

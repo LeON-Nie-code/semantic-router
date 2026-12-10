@@ -46,15 +46,25 @@ FAKE_CLAUDE = r'''
 import json
 import os
 import subprocess
+import sys
 import urllib.request
 from pathlib import Path
 
 base = os.environ["ANTHROPIC_BASE_URL"]
+required_flags = [
+    flag
+    for flag in os.environ.get("FAKE_CLAUDE_REQUIRED_FLAGS", "").split(",")
+    if flag
+]
+missing_flags = [flag for flag in required_flags if flag not in sys.argv]
+if missing_flags:
+    raise SystemExit("missing Claude flags: " + ", ".join(missing_flags))
+session_id = "fake-session-" + Path.cwd().name
 headers = {
     "content-type": "application/json",
     "anthropic-version": "2023-06-01",
     "x-api-key": os.environ.get("ANTHROPIC_API_KEY", "dummy"),
-    "x-claude-code-session-id": "fake-session-" + Path.cwd().name,
+    "x-claude-code-session-id": session_id,
 }
 body = json.dumps({
     "model": "mock-model",
@@ -75,9 +85,35 @@ subprocess.run(
      "commit", "-qm", "agent edit", "--only", "file.txt"], check=True,
 )
 Path("new.txt").write_text("long addition\n" * 800, encoding="utf-8")
+
+# Write transcript files if CLAUDE_CONFIG_DIR is set
+config = os.environ.get("CLAUDE_CONFIG_DIR")
+if config:
+    config_path = Path(config)
+    config_path.mkdir(parents=True, exist_ok=True)
+    project_path = config_path / "projects" / str(Path.cwd()).replace("/", "-")
+    project_path.mkdir(parents=True, exist_ok=True)
+    # Parent transcript
+    parent_jsonl = project_path / f"{session_id}.jsonl"
+    parent_jsonl.write_text(json.dumps({
+        "type": "conversationTurn",
+        "prompt": {"role": "user", "content": "fix the bug"},
+        "answer": {"role": "assistant", "content": "done"},
+    }) + "\n", encoding="utf-8")
+    # Child transcript
+    subagent_dir = project_path / session_id / "subagents"
+    subagent_dir.mkdir(parents=True, exist_ok=True)
+    child_jsonl = subagent_dir / "fake-agent-1.jsonl"
+    child_jsonl.write_text(json.dumps({
+        "type": "toolUseResult",
+        "agentId": "fake-agent-1",
+        "prompt": {"role": "user", "content": "subagent task"},
+        "answer": {"role": "assistant", "content": "subagent done"},
+    }) + "\n", encoding="utf-8")
+
 print(json.dumps({
     "type": "result", "subtype": "success", "is_error": False,
-    "result": "done", "session_id": headers["x-claude-code-session-id"],
+    "result": "done", "session_id": session_id,
     "num_turns": 2, "total_cost_usd": 0.01,
     "usage": {"input_tokens": 6, "output_tokens": 4},
 }))
@@ -176,6 +212,342 @@ def _fake_claude_launcher(tmp_path: Path) -> str:
         )
         launcher.chmod(0o755)
     return str(launcher)
+
+
+def _write_single_task(tmp_path: Path, instance_id: str) -> tuple[Path, Path]:
+    seed = tmp_path / "seed"
+    sha = _prepare_task_repo(seed, instance_id)
+    tasks_path = tmp_path / "tasks.jsonl"
+    tasks_path.write_text(
+        json.dumps(
+            {
+                "instance_id": instance_id,
+                "repo": "local/test",
+                "base_commit": sha,
+                "problem_statement": "Fix the bug.",
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    return tasks_path, seed / "tasks" / instance_id
+
+
+def test_api_key_env_reaches_child_environment_without_serializing_secret(
+    mock_backend, tmp_path, monkeypatch
+):
+    sentinel = "calibration-secret-8f3b22"
+    monkeypatch.setenv("CALIBRATION_API_KEY", sentinel)
+    tasks_path, seed = _write_single_task(tmp_path, "local__credential")
+    out = tmp_path / "run"
+
+    assert (
+        main(
+            [
+                "run-agentic",
+                "--tasks",
+                str(tasks_path),
+                "--target",
+                mock_backend,
+                "--out",
+                str(out),
+                "--claude-bin",
+                _fake_claude_launcher(tmp_path),
+                "--model",
+                "mock-model",
+                "--clone-url-template",
+                str(seed),
+                "--api-key-env",
+                "CALIBRATION_API_KEY",
+                "--timeout-s",
+                "120",
+            ]
+        )
+        == 0
+    )
+
+    assert MockHandler.received
+    assert all(headers["x-api-key"] == sentinel for headers in MockHandler.received)
+    leaked = [
+        path
+        for path in out.rglob("*")
+        if path.is_file() and sentinel in path.read_text(errors="ignore")
+    ]
+    assert leaked == []
+
+
+def test_request_id_prefix_reaches_driver_journal(mock_backend, tmp_path):
+    """A repeated study run must be able to isolate its Replay join keys."""
+    tasks_path, seed = _write_single_task(tmp_path, "local__request-prefix")
+    out = tmp_path / "run"
+
+    assert (
+        main(
+            [
+                "run-agentic",
+                "--tasks",
+                str(tasks_path),
+                "--target",
+                mock_backend,
+                "--out",
+                str(out),
+                "--claude-bin",
+                _fake_claude_launcher(tmp_path),
+                "--model",
+                "mock-model",
+                "--clone-url-template",
+                str(seed),
+                "--api-key",
+                "test-key",
+                "--request-id-prefix",
+                "study-control-t01-",
+                "--timeout-s",
+                "120",
+            ]
+        )
+        == 0
+    )
+
+    rows = [
+        json.loads(line)
+        for line in (out / "requests" / "local__request-prefix.jsonl")
+        .read_text(encoding="utf-8")
+        .splitlines()
+        if line.strip()
+    ]
+    assert rows
+    assert all(
+        row["request_id"].startswith("study-control-t01-local__request-prefix-")
+        for row in rows
+    )
+
+
+def test_request_id_prefix_namespaces_client_supplied_ids(mock_backend, tmp_path):
+    """A client-provided request id must not escape the study namespace."""
+    import urllib.request
+
+    proxy = HeaderForwardProxy(
+        mock_backend,
+        tmp_path / "requests",
+        request_id_prefix="study-treatment-t01-",
+    )
+    proxy.start()
+    proxy.begin_task("local__client-request-id")
+    try:
+        request = urllib.request.Request(
+            proxy.url() + "/v1/messages",
+            data=b"{}",
+            headers={
+                "Content-Type": "application/json",
+                "x-request-id": "client-supplied",
+            },
+            method="POST",
+        )
+        with urllib.request.urlopen(request, timeout=10):
+            pass
+    finally:
+        proxy.stop()
+
+    expected = "study-treatment-t01-client-supplied"
+    assert MockHandler.received[-1]["x-request-id"] == expected
+    rows = [
+        json.loads(line)
+        for line in (tmp_path / "requests" / "local__client-request-id.jsonl")
+        .read_text(encoding="utf-8")
+        .splitlines()
+        if line.strip()
+    ]
+    assert {row["request_id"] for row in rows} == {expected}
+
+
+def test_relative_out_still_archives_transcripts(mock_backend, tmp_path, monkeypatch):
+    tasks_path, seed = _write_single_task(tmp_path, "local__relative-out")
+    monkeypatch.chdir(tmp_path)
+
+    assert (
+        main(
+            [
+                "run-agentic",
+                "--tasks",
+                str(tasks_path),
+                "--target",
+                mock_backend,
+                "--out",
+                "run",
+                "--claude-bin",
+                _fake_claude_launcher(tmp_path),
+                "--model",
+                "mock-model",
+                "--clone-url-template",
+                str(seed),
+                "--timeout-s",
+                "120",
+            ]
+        )
+        == 0
+    )
+
+    out = tmp_path / "run"
+    result = json.loads(
+        (out / "results" / "local__relative-out.json").read_text(encoding="utf-8")
+    )
+    assert result["transcript_manifest"]["sessions"][0]["status"] == "archived"
+    assert not (out / "tasks" / "local__relative-out" / "run").exists()
+
+
+def test_run_agentic_forwards_bare_and_disabled_slash_commands(
+    mock_backend, tmp_path, monkeypatch
+):
+    monkeypatch.setenv(
+        "FAKE_CLAUDE_REQUIRED_FLAGS",
+        "--disable-slash-commands,--system-prompt,--tools",
+    )
+    tasks_path, seed = _write_single_task(tmp_path, "local__bare")
+    out = tmp_path / "run"
+
+    assert (
+        main(
+            [
+                "run-agentic",
+                "--tasks",
+                str(tasks_path),
+                "--target",
+                mock_backend,
+                "--out",
+                str(out),
+                "--claude-bin",
+                _fake_claude_launcher(tmp_path),
+                "--model",
+                "mock-model",
+                "--clone-url-template",
+                str(seed),
+                "--api-key",
+                "test-key",
+                "--disable-slash-commands",
+                "--system-prompt",
+                "minimal prompt",
+                "--tools",
+                "Task,Read,Edit",
+                "--timeout-s",
+                "120",
+            ]
+        )
+        == 0
+    )
+
+
+def test_missing_api_key_env_fails_before_out_directory_is_created(
+    tmp_path, monkeypatch
+):
+    monkeypatch.delenv("CALIBRATION_MISSING_KEY", raising=False)
+    tasks_path, _seed = _write_single_task(tmp_path, "local__missing-key")
+    out = tmp_path / "run"
+
+    assert (
+        main(
+            [
+                "run-agentic",
+                "--tasks",
+                str(tasks_path),
+                "--target",
+                "http://127.0.0.1:1",
+                "--out",
+                str(out),
+                "--api-key-env",
+                "CALIBRATION_MISSING_KEY",
+            ]
+        )
+        == 2
+    )
+    assert not out.exists()
+
+
+def test_api_key_and_api_key_env_are_mutually_exclusive(tmp_path):
+    tasks_path, _seed = _write_single_task(tmp_path, "local__both-credentials")
+    out = tmp_path / "run"
+
+    with pytest.raises(SystemExit) as exc:
+        main(
+            [
+                "run-agentic",
+                "--tasks",
+                str(tasks_path),
+                "--target",
+                "http://127.0.0.1:1",
+                "--out",
+                str(out),
+                "--api-key",
+                "inline-secret",
+                "--api-key-env",
+                "CALIBRATION_API_KEY",
+            ]
+        )
+    assert exc.value.code == 2
+    assert not out.exists()
+
+
+def test_max_budget_usd_is_forwarded_to_claude(mock_backend, tmp_path, monkeypatch):
+    capture_args = FAKE_CLAUDE.replace(
+        "import json\n",
+        "import json\n"
+        "from pathlib import Path as _Path\n"
+        '_Path("claude-args.json").write_text(json.dumps(__import__("sys").argv))\n',
+    )
+    monkeypatch.setattr(sys.modules[__name__], "FAKE_CLAUDE", capture_args)
+    tasks_path, seed = _write_single_task(tmp_path, "local__budget")
+    out = tmp_path / "run"
+
+    assert (
+        main(
+            [
+                "run-agentic",
+                "--tasks",
+                str(tasks_path),
+                "--target",
+                mock_backend,
+                "--out",
+                str(out),
+                "--claude-bin",
+                _fake_claude_launcher(tmp_path),
+                "--model",
+                "mock-model",
+                "--clone-url-template",
+                str(seed),
+                "--max-budget-usd",
+                "0.25",
+                "--timeout-s",
+                "120",
+            ]
+        )
+        == 0
+    )
+    claude_args = json.loads(
+        (out / "tasks" / "local__budget" / "claude-args.json").read_text()
+    )
+    assert claude_args[-2:] == ["--max-budget-usd", "0.25"]
+
+
+def test_non_positive_max_budget_is_rejected(tmp_path):
+    tasks_path, _seed = _write_single_task(tmp_path, "local__invalid-budget")
+    out = tmp_path / "run"
+
+    assert (
+        main(
+            [
+                "run-agentic",
+                "--tasks",
+                str(tasks_path),
+                "--target",
+                "http://127.0.0.1:1",
+                "--out",
+                str(out),
+                "--max-budget-usd",
+                "0",
+            ]
+        )
+        == 2
+    )
+    assert not out.exists()
 
 
 @pytest.fixture()
@@ -534,3 +906,217 @@ def test_proxy_records_target_outage(tmp_path):
     ]
     assert any(r.get("response_status") == 502 for r in rows)
     assert any(r.get("response_error") for r in rows)
+
+
+def test_run_agentic_uses_isolated_claude_config_and_archives_transcripts(task_run):
+    """Verify isolated CLAUDE_CONFIG_DIR, transcript archiving, and 0600 modes."""
+    import stat
+
+    # Verify no task touched user's real Claude config
+    real_home = Path.home()
+    real_claude = real_home / ".claude"
+    if real_claude.exists():
+        # If a real config exists, ensure no fake-session files were written there
+        for session_file in real_claude.glob("fake-session-*"):
+            pytest.fail(f"test leaked into real config: {session_file}")
+
+    # Verify transcripts were archived for both tasks
+    transcripts_dir = task_run / "transcripts"
+    assert transcripts_dir.exists(), "transcripts directory missing"
+
+    manifest = json.loads(
+        (transcripts_dir / "manifest.json").read_text(encoding="utf-8")
+    )
+    assert "sessions" in manifest
+    assert len(manifest["sessions"]) == 2  # Two tasks
+
+    for inst_id in ("local__task-a", "local__task-b"):
+        inst_transcripts = transcripts_dir / inst_id
+        assert inst_transcripts.exists(), f"missing {inst_id} transcripts"
+
+        # Check parent transcript
+        session_id = f"fake-session-{inst_id}"
+        parent_jsonl = inst_transcripts / f"{session_id}.jsonl"
+        assert parent_jsonl.exists(), f"missing parent transcript {parent_jsonl}"
+
+        # Verify mode is 0600
+        mode = parent_jsonl.stat().st_mode
+        assert stat.S_IMODE(mode) == 0o600, (
+            f"parent transcript mode is {oct(mode)}, expected 0o600"
+        )
+
+        # Check child transcript
+        child_jsonl = inst_transcripts / session_id / "subagents" / "fake-agent-1.jsonl"
+        assert child_jsonl.exists(), f"missing child transcript {child_jsonl}"
+
+        # Verify child mode
+        mode = child_jsonl.stat().st_mode
+        assert stat.S_IMODE(mode) == 0o600, (
+            f"child transcript mode is {oct(mode)}, expected 0o600"
+        )
+
+        # Verify manifest entry has sha256
+        session_entry = next(
+            (s for s in manifest["sessions"] if s["instance_id"] == inst_id), None
+        )
+        assert session_entry is not None, f"manifest missing {inst_id}"
+        assert "files" in session_entry
+        assert len(session_entry["files"]) >= 2  # At least parent and child
+
+        # Verify every file has a 64-hex SHA-256
+        for file_entry in session_entry["files"]:
+            assert "sha256" in file_entry, (
+                f"file {file_entry.get('path')} missing sha256"
+            )
+            sha256 = file_entry["sha256"]
+            assert len(sha256) == 64, f"sha256 not 64 hex chars: {sha256}"
+            assert all(c in "0123456789abcdef" for c in sha256), (
+                f"sha256 not hex: {sha256}"
+            )
+
+
+def test_transcript_manifest_records_missing_transcript_without_failing_run(tmp_path):
+    """Missing transcripts are recorded as missing, not fatal."""
+    from recipe_lab.run.agentic_driver import archive_claude_transcripts
+
+    config_dir = tmp_path / "config"
+    config_dir.mkdir()
+    dest = tmp_path / "archive"
+
+    # Create only one transcript, not the expected one
+    (config_dir / "other-session.jsonl").write_text("{}\n", encoding="utf-8")
+
+    # Archive with a session that doesn't exist
+    result = archive_claude_transcripts(config_dir, ["missing-session"], dest)
+
+    assert "sessions" in result
+    assert len(result["sessions"]) == 1
+    assert result["sessions"][0]["status"] == "missing"
+    assert "error" in result["sessions"][0] or result["sessions"][0].get("files") == []
+
+
+def test_archive_claude_transcripts_rejects_symlink_escape(tmp_path):
+    """Path escape via symlink must be recorded as error, no outside file copied."""
+    from recipe_lab.run.agentic_driver import archive_claude_transcripts
+
+    config_dir = tmp_path / "config"
+    config_dir.mkdir()
+    outside_dir = tmp_path / "outside"
+    outside_dir.mkdir()
+    outside_file = outside_dir / "secret.jsonl"
+    outside_file.write_text("secret content\n", encoding="utf-8")
+
+    # Create a symlink inside config_dir that escapes to outside
+    session_dir = config_dir / "escape-session"
+    session_dir.mkdir()
+    subagent_dir = session_dir / "subagents"
+    subagent_dir.mkdir()
+
+    # Symlink to file outside config_dir
+    escape_link = subagent_dir / "escape.jsonl"
+    escape_link.symlink_to(outside_file)
+
+    # Create valid parent transcript
+    parent = config_dir / "escape-session.jsonl"
+    parent.write_text('{"turn": 1}\n', encoding="utf-8")
+
+    dest = tmp_path / "archive"
+    result = archive_claude_transcripts(config_dir, ["escape-session"], dest)
+
+    # Should record error for the escaped path
+    assert len(result["sessions"]) == 1
+    session = result["sessions"][0]
+    assert session["status"] == "error"
+    assert "path escape" in session.get("error", "").lower()
+
+    # Verify outside file was NOT copied
+    assert not (dest / "outside" / "secret.jsonl").exists()
+    # Relative path shouldn't exist either
+    for copied in dest.rglob("*.jsonl"):
+        content = copied.read_text(encoding="utf-8")
+        assert "secret content" not in content, f"escaped content copied to {copied}"
+
+
+def test_proxy_journals_router_model_cost_and_agent_type(tmp_path):
+    """Verify Router headers and Claude Code identity are journaled."""
+    # Set up mock backend that returns Router headers
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+    import threading
+
+    class MockRouterHandler(BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def do_POST(self):
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("x-vsr-selected-model", "claude-sonnet-4-20250514")
+            self.send_header("x-vsr-selected-decision", "route-main")
+            self.send_header("x-vsr-cost", "0.0025")
+            self.send_header("x-vsr-cost-currency", "USD")
+            self.send_header("x-vsr-cost-source", "router-estimate")
+            self.send_header("x-vsr-model-usage", "in=100,out=50")
+            self.end_headers()
+            response = json.dumps({"id": "test", "type": "message"}).encode()
+            self.wfile.write(response)
+
+    mock_server = HTTPServer(("127.0.0.1", 0), MockRouterHandler)
+    mock_thread = threading.Thread(target=mock_server.serve_forever, daemon=True)
+    mock_thread.start()
+    mock_url = f"http://127.0.0.1:{mock_server.server_port}"
+
+    proxy = HeaderForwardProxy(mock_url, tmp_path / "reqs")
+    proxy.start()
+    proxy.begin_task("test-inst")
+
+    import http.client
+    import urllib.parse
+
+    parsed = urllib.parse.urlparse(proxy.url())
+    conn = http.client.HTTPConnection(parsed.hostname, parsed.port)
+    headers = {
+        "Content-Type": "application/json",
+        "x-claude-code-agent-type": "main",
+        "x-claude-code-request-class": "completion",
+    }
+    body = json.dumps({"model": "m", "messages": []}).encode()
+
+    try:
+        conn.request("POST", "/v1/messages", body=body, headers=headers)
+        resp = conn.getresponse()
+        resp.read()
+    except Exception:
+        pass
+    finally:
+        conn.close()
+        proxy.end_task()
+        proxy.stop()
+        mock_server.shutdown()
+
+    # Check journal recorded client identity
+    journal_path = tmp_path / "reqs" / "test-inst.jsonl"
+    assert journal_path.exists(), "journal not created"
+
+    rows = [
+        json.loads(line)
+        for line in journal_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    assert len(rows) > 0, "no journal entries"
+
+    # Verify client identity fields are present
+    # Find the response record (second entry)
+    assert len(rows) == 2, f"expected 2 journal entries, got {len(rows)}"
+    response_record = rows[1]
+
+    # Verify client identity
+    assert rows[0].get("agent_type") == "main"
+    assert rows[0].get("request_class") == "completion"
+
+    # Verify Router response headers
+    assert response_record.get("selected_model") == "claude-sonnet-4-20250514"
+    assert response_record.get("selected_decision") == "route-main"
+    assert response_record.get("cost_usd") == "0.0025"
+    assert response_record.get("cost_currency") == "USD"
+    assert response_record.get("cost_source") == "router-estimate"
+    assert response_record.get("model_usage") == "in=100,out=50"
