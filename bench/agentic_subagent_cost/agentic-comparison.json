@@ -1,0 +1,1645 @@
+{
+  "schema": "recipe-lab-agentic-subagent-cost-v1",
+  "scenario": {
+    "seed": 5362,
+    "task_count": 8,
+    "trials": 3,
+    "planned_pair_count": 24,
+    "study_tasks_file_sha256": "be5c7bdf2307de89",
+    "parent_model": "claude-sonnet-5-5",
+    "control_subagent_model": "claude-sonnet-5-5",
+    "treatment_subagent_model": "claude-haiku-5-5",
+    "control_target_hash": "888e1c25f0bf5b4b",
+    "treatment_target_hash": "5f34a02953ef2849",
+    "dataset": "SWE-bench Verified",
+    "dataset_revision": "78f471bf655a3137b2e8a75af1501690ec009ec3",
+    "client_entrypoint": "vllm-sr/auto",
+    "evidence_model": "claude-sonnet-5-5",
+    "runs_planned": 48,
+    "runs_scored": 48,
+    "runs_judged": 47
+  },
+  "list_price_cost_ratio": 0.5071202776665331,
+  "list_price_cost_ratio_ci": [
+    0.33008467562233396,
+    0.7412449836450304
+  ],
+  "paired_tasks": [
+    {
+      "instance_id": "django__django-10554",
+      "trial": "01",
+      "control_success": false,
+      "treatment_success": false,
+      "control_cost": 0.17183839999999997,
+      "treatment_cost": 0.12293586999999997,
+      "control_list_price": 0.23659000000000002,
+      "treatment_list_price": 0.21306730000000002,
+      "control_wall_s": 113.6,
+      "treatment_wall_s": 283.3,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    },
+    {
+      "instance_id": "django__django-10554",
+      "trial": "03",
+      "control_success": true,
+      "treatment_success": false,
+      "control_cost": 0.8997937,
+      "treatment_cost": 0.142034045,
+      "control_list_price": 1.5396180000000002,
+      "treatment_list_price": 0.2698815,
+      "control_wall_s": 346.1,
+      "treatment_wall_s": 119.6,
+      "control_qualified_builder_verdicts": {
+        "reworked": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    },
+    {
+      "instance_id": "pallets__flask-5014",
+      "trial": "01",
+      "control_success": true,
+      "treatment_success": true,
+      "control_cost": 0.14326629999999999,
+      "treatment_cost": 0.063956655,
+      "control_list_price": 0.216856,
+      "treatment_list_price": 0.11717729999999998,
+      "control_wall_s": 90.7,
+      "treatment_wall_s": 118.6,
+      "control_qualified_builder_verdicts": {
+        "verified": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "verified": 1
+      }
+    },
+    {
+      "instance_id": "pallets__flask-5014",
+      "trial": "02",
+      "control_success": true,
+      "treatment_success": true,
+      "control_cost": 0.1103858,
+      "treatment_cost": 0.08482636000000002,
+      "control_list_price": 0.19515999999999997,
+      "treatment_list_price": 0.12293380000000001,
+      "control_wall_s": 121.4,
+      "treatment_wall_s": 151.4,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    },
+    {
+      "instance_id": "pallets__flask-5014",
+      "trial": "03",
+      "control_success": true,
+      "treatment_success": true,
+      "control_cost": 0.1107656,
+      "treatment_cost": 0.08423328000000001,
+      "control_list_price": 0.18803200000000003,
+      "treatment_list_price": 0.15394440000000004,
+      "control_wall_s": 85.8,
+      "treatment_wall_s": 183.9,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    },
+    {
+      "instance_id": "pydata__xarray-4695",
+      "trial": "01",
+      "control_success": true,
+      "treatment_success": true,
+      "control_cost": 0.3234068,
+      "treatment_cost": 0.08799411500000001,
+      "control_list_price": 0.541684,
+      "treatment_list_price": 0.1319573,
+      "control_wall_s": 162.3,
+      "treatment_wall_s": 114.6,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "verified": 1
+      }
+    },
+    {
+      "instance_id": "pydata__xarray-4695",
+      "trial": "02",
+      "control_success": true,
+      "treatment_success": true,
+      "control_cost": 0.2227891,
+      "treatment_cost": 0.07547088,
+      "control_list_price": 0.37561199999999995,
+      "treatment_list_price": 0.1389371,
+      "control_wall_s": 108.8,
+      "treatment_wall_s": 175.9,
+      "control_qualified_builder_verdicts": {
+        "verified": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "verified": 1
+      }
+    },
+    {
+      "instance_id": "pydata__xarray-4695",
+      "trial": "03",
+      "control_success": true,
+      "treatment_success": true,
+      "control_cost": 0.6683777999999998,
+      "treatment_cost": 0.197876555,
+      "control_list_price": 1.1565320000000001,
+      "treatment_list_price": 0.29237579999999996,
+      "control_wall_s": 272.0,
+      "treatment_wall_s": 333.8,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "verified": 1
+      }
+    },
+    {
+      "instance_id": "pylint-dev__pylint-7080",
+      "trial": "01",
+      "control_success": false,
+      "treatment_success": true,
+      "control_cost": 0.1920911,
+      "treatment_cost": 0.49330037500000007,
+      "control_list_price": 0.345974,
+      "treatment_list_price": 0.8462116,
+      "control_wall_s": 86.9,
+      "treatment_wall_s": 269.4,
+      "control_qualified_builder_verdicts": {
+        "verified": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    },
+    {
+      "instance_id": "pylint-dev__pylint-7080",
+      "trial": "02",
+      "control_success": false,
+      "treatment_success": false,
+      "control_cost": 0.5704733000000001,
+      "treatment_cost": 0.15499364999999998,
+      "control_list_price": 0.9309060000000001,
+      "treatment_list_price": 0.28263910000000003,
+      "control_wall_s": 138.9,
+      "treatment_wall_s": 100.0,
+      "control_qualified_builder_verdicts": {
+        "verified": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    },
+    {
+      "instance_id": "pylint-dev__pylint-7080",
+      "trial": "03",
+      "control_success": true,
+      "treatment_success": false,
+      "control_cost": 0.27302560000000003,
+      "treatment_cost": 0.45815007499999993,
+      "control_list_price": 0.5004799999999999,
+      "treatment_list_price": 0.612518,
+      "control_wall_s": 108.7,
+      "treatment_wall_s": 194.8,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7432",
+      "trial": "01",
+      "control_success": true,
+      "treatment_success": true,
+      "control_cost": 0.19920649999999998,
+      "treatment_cost": 0.13921181,
+      "control_list_price": 0.30806199999999995,
+      "treatment_list_price": 0.2267728,
+      "control_wall_s": 112.2,
+      "treatment_wall_s": 101.6,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "reworked": 1
+      }
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7432",
+      "trial": "02",
+      "control_success": true,
+      "treatment_success": true,
+      "control_cost": 0.20338780000000004,
+      "treatment_cost": 0.059686395,
+      "control_list_price": 0.316968,
+      "treatment_list_price": 0.0967355,
+      "control_wall_s": 140.2,
+      "treatment_wall_s": 143.7,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7432",
+      "trial": "03",
+      "control_success": true,
+      "treatment_success": true,
+      "control_cost": 0.3818666,
+      "treatment_cost": 0.30978071999999995,
+      "control_list_price": 0.582116,
+      "treatment_list_price": 0.5038967,
+      "control_wall_s": 240.3,
+      "treatment_wall_s": 210.8,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8593",
+      "trial": "01",
+      "control_success": true,
+      "treatment_success": true,
+      "control_cost": 0.3313654,
+      "treatment_cost": 0.11467273000000001,
+      "control_list_price": 0.50193,
+      "treatment_list_price": 0.19033560000000002,
+      "control_wall_s": 187.5,
+      "treatment_wall_s": 176.9,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "verified": 1
+      }
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8593",
+      "trial": "02",
+      "control_success": true,
+      "treatment_success": true,
+      "control_cost": 0.2550477,
+      "treatment_cost": 0.087190435,
+      "control_list_price": 0.41905000000000014,
+      "treatment_list_price": 0.15210259999999998,
+      "control_wall_s": 147.9,
+      "treatment_wall_s": 101.5,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8593",
+      "trial": "03",
+      "control_success": true,
+      "treatment_success": true,
+      "control_cost": 0.18280900000000003,
+      "treatment_cost": 0.17835172,
+      "control_list_price": 0.302098,
+      "treatment_list_price": 0.3098916,
+      "control_wall_s": 115.9,
+      "treatment_wall_s": 118.8,
+      "control_qualified_builder_verdicts": {
+        "verified": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-15349",
+      "trial": "01",
+      "control_success": true,
+      "treatment_success": true,
+      "control_cost": 0.4585509,
+      "treatment_cost": 0.04696523500000001,
+      "control_list_price": 0.6860479999999999,
+      "treatment_list_price": 0.08020279999999999,
+      "control_wall_s": 234.9,
+      "treatment_wall_s": 92.0,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "verified": 1
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-15349",
+      "trial": "02",
+      "control_success": true,
+      "treatment_success": true,
+      "control_cost": 0.20720539999999998,
+      "treatment_cost": 0.17331934499999999,
+      "control_list_price": 0.37038800000000005,
+      "treatment_list_price": 0.269236,
+      "control_wall_s": 135.0,
+      "treatment_wall_s": 118.4,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "verified": 1
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-15349",
+      "trial": "03",
+      "control_success": true,
+      "treatment_success": true,
+      "control_cost": 0.27781310000000004,
+      "treatment_cost": 0.06880302999999999,
+      "control_list_price": 0.398746,
+      "treatment_list_price": 0.11761450000000001,
+      "control_wall_s": 132.9,
+      "treatment_wall_s": 140.4,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    }
+  ],
+  "scored_pairs": [
+    {
+      "instance_id": "django__django-10554",
+      "trial": "01",
+      "control_success": false,
+      "treatment_success": false,
+      "control_wall_s": 113.6,
+      "treatment_wall_s": 283.3,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    },
+    {
+      "instance_id": "django__django-10554",
+      "trial": "03",
+      "control_success": true,
+      "treatment_success": false,
+      "control_wall_s": 346.1,
+      "treatment_wall_s": 119.6,
+      "control_qualified_builder_verdicts": {
+        "reworked": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-25775",
+      "trial": "02",
+      "control_success": true,
+      "treatment_success": true,
+      "control_wall_s": 333.8,
+      "treatment_wall_s": 487.0,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    },
+    {
+      "instance_id": "pallets__flask-5014",
+      "trial": "01",
+      "control_success": true,
+      "treatment_success": true,
+      "control_wall_s": 90.7,
+      "treatment_wall_s": 118.6,
+      "control_qualified_builder_verdicts": {
+        "verified": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "verified": 1
+      }
+    },
+    {
+      "instance_id": "pallets__flask-5014",
+      "trial": "02",
+      "control_success": true,
+      "treatment_success": true,
+      "control_wall_s": 121.4,
+      "treatment_wall_s": 151.4,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    },
+    {
+      "instance_id": "pallets__flask-5014",
+      "trial": "03",
+      "control_success": true,
+      "treatment_success": true,
+      "control_wall_s": 85.8,
+      "treatment_wall_s": 183.9,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    },
+    {
+      "instance_id": "pydata__xarray-4695",
+      "trial": "01",
+      "control_success": true,
+      "treatment_success": true,
+      "control_wall_s": 162.3,
+      "treatment_wall_s": 114.6,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "verified": 1
+      }
+    },
+    {
+      "instance_id": "pydata__xarray-4695",
+      "trial": "02",
+      "control_success": true,
+      "treatment_success": true,
+      "control_wall_s": 108.8,
+      "treatment_wall_s": 175.9,
+      "control_qualified_builder_verdicts": {
+        "verified": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "verified": 1
+      }
+    },
+    {
+      "instance_id": "pydata__xarray-4695",
+      "trial": "03",
+      "control_success": true,
+      "treatment_success": true,
+      "control_wall_s": 272.0,
+      "treatment_wall_s": 333.8,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "verified": 1
+      }
+    },
+    {
+      "instance_id": "pylint-dev__pylint-7080",
+      "trial": "01",
+      "control_success": false,
+      "treatment_success": true,
+      "control_wall_s": 86.9,
+      "treatment_wall_s": 269.4,
+      "control_qualified_builder_verdicts": {
+        "verified": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    },
+    {
+      "instance_id": "pylint-dev__pylint-7080",
+      "trial": "02",
+      "control_success": false,
+      "treatment_success": false,
+      "control_wall_s": 138.9,
+      "treatment_wall_s": 100.0,
+      "control_qualified_builder_verdicts": {
+        "verified": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    },
+    {
+      "instance_id": "pylint-dev__pylint-7080",
+      "trial": "03",
+      "control_success": true,
+      "treatment_success": false,
+      "control_wall_s": 108.7,
+      "treatment_wall_s": 194.8,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7432",
+      "trial": "01",
+      "control_success": true,
+      "treatment_success": true,
+      "control_wall_s": 112.2,
+      "treatment_wall_s": 101.6,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "reworked": 1
+      }
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7432",
+      "trial": "02",
+      "control_success": true,
+      "treatment_success": true,
+      "control_wall_s": 140.2,
+      "treatment_wall_s": 143.7,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7432",
+      "trial": "03",
+      "control_success": true,
+      "treatment_success": true,
+      "control_wall_s": 240.3,
+      "treatment_wall_s": 210.8,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8593",
+      "trial": "01",
+      "control_success": true,
+      "treatment_success": true,
+      "control_wall_s": 187.5,
+      "treatment_wall_s": 176.9,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "verified": 1
+      }
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8593",
+      "trial": "02",
+      "control_success": true,
+      "treatment_success": true,
+      "control_wall_s": 147.9,
+      "treatment_wall_s": 101.5,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8593",
+      "trial": "03",
+      "control_success": true,
+      "treatment_success": true,
+      "control_wall_s": 115.9,
+      "treatment_wall_s": 118.8,
+      "control_qualified_builder_verdicts": {
+        "verified": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-15349",
+      "trial": "01",
+      "control_success": true,
+      "treatment_success": true,
+      "control_wall_s": 234.9,
+      "treatment_wall_s": 92.0,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "verified": 1
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-15349",
+      "trial": "02",
+      "control_success": true,
+      "treatment_success": true,
+      "control_wall_s": 135.0,
+      "treatment_wall_s": 118.4,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "verified": 1
+      }
+    },
+    {
+      "instance_id": "sympy__sympy-15349",
+      "trial": "03",
+      "control_success": true,
+      "treatment_success": true,
+      "control_wall_s": 132.9,
+      "treatment_wall_s": 140.4,
+      "control_qualified_builder_verdicts": {
+        "unknown": 1
+      },
+      "treatment_qualified_builder_verdicts": {
+        "unknown": 1
+      }
+    }
+  ],
+  "excluded_pairs": [
+    {
+      "instance_id": "django__django-10554",
+      "trial": "02",
+      "control": null,
+      "treatment": "delegation evidence ineligible"
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-25775",
+      "trial": "01",
+      "control": "delegation evidence ineligible",
+      "treatment": "cost evidence incomplete"
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-25775",
+      "trial": "02",
+      "control": null,
+      "treatment": "cost evidence incomplete"
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-25775",
+      "trial": "03",
+      "control": null,
+      "treatment": "cost evidence incomplete"
+    }
+  ],
+  "aggregates": {
+    "n_pairs": 20,
+    "n_scored_pairs": 21,
+    "success_delta": -4.761904761904762,
+    "success_delta_ci": [
+      -15.789473684210526,
+      0.0
+    ],
+    "cost_ratio": 0.5084128110094372,
+    "cost_ratio_ci": [
+      0.3240698657583603,
+      0.765313272541168
+    ],
+    "list_price_cost_ratio": 0.5071202776665331,
+    "list_price_cost_ratio_ci": [
+      0.33008467562233396,
+      0.7412449836450304
+    ],
+    "wall_time_ratio": 1.093857954212776,
+    "wall_time_ratio_ci": [
+      0.9003620759018371,
+      1.338112345969177
+    ],
+    "cost_per_solved_control": 0.3637332882352941,
+    "cost_per_solved_treatment": 0.19648458
+  },
+  "recommendation": {
+    "cost_savings_eligible": true,
+    "rework_acceptable": true,
+    "study_conclusive": false,
+    "success_non_inferior": false,
+    "success_lower_bound_pp": -94.29285790639436,
+    "planned_pairs_complete": false,
+    "default_routing_safe": false
+  },
+  "total_delegations_control": 21,
+  "total_delegations_treatment": 21,
+  "total_types_control": {
+    "general-purpose": 21
+  },
+  "total_types_treatment": {
+    "general-purpose": 21
+  },
+  "total_verdicts_control": {
+    "unknown": 15,
+    "verified": 5,
+    "reworked": 1
+  },
+  "total_verdicts_treatment": {
+    "reworked": 1,
+    "unknown": 13,
+    "verified": 7
+  },
+  "qualified_builder_verdicts_control": {
+    "unknown": 15,
+    "verified": 5,
+    "reworked": 1
+  },
+  "qualified_builder_verdicts_treatment": {
+    "reworked": 1,
+    "unknown": 13,
+    "verified": 7
+  },
+  "missing_planned_pairs": [
+    {
+      "instance_id": "django__django-10554",
+      "trial": "02"
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-25775",
+      "trial": "01"
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-25775",
+      "trial": "02"
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-25775",
+      "trial": "03"
+    }
+  ],
+  "manual_rework_verdicts": {
+    "control": {
+      "verified": 20,
+      "reworked": 1
+    },
+    "treatment": {
+      "verified": 18,
+      "reworked": 3
+    }
+  },
+  "paired_client_estimated_usd": {
+    "control": 12.3669318,
+    "treatment": 13.746746799999999
+  },
+  "paired_router_estimated_usd": {
+    "control": 6.1834659,
+    "treatment": 3.1437532800000003
+  },
+  "paired_completed_inference_requests": {
+    "control": 387,
+    "treatment": 410
+  },
+  "client_cap_exits": {
+    "treatment": 3,
+    "control": 2
+  },
+  "transport_retries": {
+    "treatment": 3
+  },
+  "paired_qualified_general_purpose_delegations": {
+    "control": 21,
+    "treatment": 21
+  },
+  "all_scored_runs_per_arm": {
+    "treatment": {
+      "runs": 24,
+      "resolved": 18,
+      "manual_rework": {
+        "reworked": 4,
+        "verified": 18,
+        "unavailable": 2
+      }
+    },
+    "control": {
+      "runs": 24,
+      "resolved": 21,
+      "manual_rework": {
+        "verified": 21,
+        "reworked": 2,
+        "unavailable": 1
+      }
+    }
+  },
+  "reviewed_runs": [
+    {
+      "instance_id": "django__django-10554",
+      "trial": 1,
+      "arm": "control",
+      "resolved": false,
+      "judge_outcome": "swe-bench",
+      "seconds": 113.6,
+      "completed_inference_requests": 11,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 11
+      },
+      "router_estimated_usd": 0.17183839999999997,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "django__django-10554",
+      "trial": 1,
+      "arm": "treatment",
+      "resolved": false,
+      "judge_outcome": "swe-bench",
+      "seconds": 283.3,
+      "completed_inference_requests": 24,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 7,
+        "claude-haiku-5-5": 17
+      },
+      "router_estimated_usd": 0.12293587000000002,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "django__django-10554",
+      "trial": 2,
+      "arm": "control",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 247.8,
+      "completed_inference_requests": 24,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 24
+      },
+      "router_estimated_usd": 0.6530571000000001,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "django__django-10554",
+      "trial": 2,
+      "arm": "treatment",
+      "resolved": false,
+      "judge_outcome": "no_submission",
+      "seconds": 482.9,
+      "completed_inference_requests": 32,
+      "routed_model_counts": {
+        "claude-haiku-5-5": 30,
+        "claude-sonnet-5-5": 2
+      },
+      "router_estimated_usd": 0.10408095,
+      "client_cap_reached": true,
+      "parent_verdict": "unavailable",
+      "child_return_correlation": "missing-return"
+    },
+    {
+      "instance_id": "django__django-10554",
+      "trial": 3,
+      "arm": "control",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 346.1,
+      "completed_inference_requests": 38,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 38
+      },
+      "router_estimated_usd": 0.8997936999999998,
+      "client_cap_reached": false,
+      "parent_verdict": "reworked",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "django__django-10554",
+      "trial": 3,
+      "arm": "treatment",
+      "resolved": false,
+      "judge_outcome": "swe-bench",
+      "seconds": 119.6,
+      "completed_inference_requests": 17,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 10,
+        "claude-haiku-5-5": 7
+      },
+      "router_estimated_usd": 0.14203404500000003,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-25775",
+      "trial": 1,
+      "arm": "control",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 447.4,
+      "completed_inference_requests": 40,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 40
+      },
+      "router_estimated_usd": 1.5014541999999995,
+      "client_cap_reached": true,
+      "parent_verdict": "unavailable",
+      "child_return_correlation": "missing-return"
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-25775",
+      "trial": 1,
+      "arm": "treatment",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 303.9,
+      "completed_inference_requests": 35,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 12,
+        "claude-haiku-5-5": 23
+      },
+      "router_estimated_usd": null,
+      "client_cap_reached": false,
+      "parent_verdict": "reworked",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-25775",
+      "trial": 2,
+      "arm": "control",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 333.8,
+      "completed_inference_requests": 35,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 35
+      },
+      "router_estimated_usd": 0.9680484999999998,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-25775",
+      "trial": 2,
+      "arm": "treatment",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 487.0,
+      "completed_inference_requests": 51,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 16,
+        "claude-haiku-5-5": 35
+      },
+      "router_estimated_usd": null,
+      "client_cap_reached": true,
+      "parent_verdict": "reworked",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-25775",
+      "trial": 3,
+      "arm": "control",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 439.6,
+      "completed_inference_requests": 52,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 52
+      },
+      "router_estimated_usd": 1.5221772999999998,
+      "client_cap_reached": true,
+      "parent_verdict": "reworked",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-25775",
+      "trial": 3,
+      "arm": "treatment",
+      "resolved": false,
+      "judge_outcome": "swe-bench",
+      "seconds": 236.8,
+      "completed_inference_requests": 25,
+      "routed_model_counts": {
+        "claude-haiku-5-5": 24,
+        "claude-sonnet-5-5": 2
+      },
+      "router_estimated_usd": null,
+      "client_cap_reached": true,
+      "parent_verdict": "unavailable",
+      "child_return_correlation": "missing-return"
+    },
+    {
+      "instance_id": "pallets__flask-5014",
+      "trial": 1,
+      "arm": "control",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 90.7,
+      "completed_inference_requests": 14,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 14
+      },
+      "router_estimated_usd": 0.14326630000000004,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "pallets__flask-5014",
+      "trial": 1,
+      "arm": "treatment",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 118.6,
+      "completed_inference_requests": 15,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 8,
+        "claude-haiku-5-5": 7
+      },
+      "router_estimated_usd": 0.063956655,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "pallets__flask-5014",
+      "trial": 2,
+      "arm": "control",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 121.4,
+      "completed_inference_requests": 14,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 14
+      },
+      "router_estimated_usd": 0.11038579999999999,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "pallets__flask-5014",
+      "trial": 2,
+      "arm": "treatment",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 151.4,
+      "completed_inference_requests": 18,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 7,
+        "claude-haiku-5-5": 11
+      },
+      "router_estimated_usd": 0.08482635999999999,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "pallets__flask-5014",
+      "trial": 3,
+      "arm": "control",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 85.8,
+      "completed_inference_requests": 13,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 13
+      },
+      "router_estimated_usd": 0.11076559999999999,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "pallets__flask-5014",
+      "trial": 3,
+      "arm": "treatment",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 183.9,
+      "completed_inference_requests": 22,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 5,
+        "claude-haiku-5-5": 17
+      },
+      "router_estimated_usd": 0.08423328000000002,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "pydata__xarray-4695",
+      "trial": 1,
+      "arm": "control",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 162.3,
+      "completed_inference_requests": 23,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 23
+      },
+      "router_estimated_usd": 0.32340680000000005,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "pydata__xarray-4695",
+      "trial": 1,
+      "arm": "treatment",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 114.6,
+      "completed_inference_requests": 15,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 6,
+        "claude-haiku-5-5": 9
+      },
+      "router_estimated_usd": 0.087994115,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "pydata__xarray-4695",
+      "trial": 2,
+      "arm": "control",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 108.8,
+      "completed_inference_requests": 14,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 14
+      },
+      "router_estimated_usd": 0.22278910000000005,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "pydata__xarray-4695",
+      "trial": 2,
+      "arm": "treatment",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 175.9,
+      "completed_inference_requests": 22,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 6,
+        "claude-haiku-5-5": 16
+      },
+      "router_estimated_usd": 0.07547087999999999,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "pydata__xarray-4695",
+      "trial": 3,
+      "arm": "control",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 272.0,
+      "completed_inference_requests": 36,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 36
+      },
+      "router_estimated_usd": 0.6683777999999999,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "pydata__xarray-4695",
+      "trial": 3,
+      "arm": "treatment",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 333.8,
+      "completed_inference_requests": 36,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 9,
+        "claude-haiku-5-5": 27
+      },
+      "router_estimated_usd": 0.197876555,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "pylint-dev__pylint-7080",
+      "trial": 1,
+      "arm": "control",
+      "resolved": false,
+      "judge_outcome": "swe-bench",
+      "seconds": 86.9,
+      "completed_inference_requests": 10,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 10
+      },
+      "router_estimated_usd": 0.19209110000000001,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "pylint-dev__pylint-7080",
+      "trial": 1,
+      "arm": "treatment",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 269.4,
+      "completed_inference_requests": 28,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 13,
+        "claude-haiku-5-5": 15
+      },
+      "router_estimated_usd": 0.493300375,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "pylint-dev__pylint-7080",
+      "trial": 2,
+      "arm": "control",
+      "resolved": false,
+      "judge_outcome": "swe-bench",
+      "seconds": 138.9,
+      "completed_inference_requests": 20,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 20
+      },
+      "router_estimated_usd": 0.5704733,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "pylint-dev__pylint-7080",
+      "trial": 2,
+      "arm": "treatment",
+      "resolved": false,
+      "judge_outcome": "swe-bench",
+      "seconds": 100.0,
+      "completed_inference_requests": 12,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 5,
+        "claude-haiku-5-5": 7
+      },
+      "router_estimated_usd": 0.15499365,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "pylint-dev__pylint-7080",
+      "trial": 3,
+      "arm": "control",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 108.7,
+      "completed_inference_requests": 12,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 12
+      },
+      "router_estimated_usd": 0.2730256,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "pylint-dev__pylint-7080",
+      "trial": 3,
+      "arm": "treatment",
+      "resolved": false,
+      "judge_outcome": "swe-bench",
+      "seconds": 194.8,
+      "completed_inference_requests": 16,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 9,
+        "claude-haiku-5-5": 7
+      },
+      "router_estimated_usd": 0.45815007500000005,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7432",
+      "trial": 1,
+      "arm": "control",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 112.2,
+      "completed_inference_requests": 13,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 13
+      },
+      "router_estimated_usd": 0.19920649999999998,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7432",
+      "trial": 1,
+      "arm": "treatment",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 101.6,
+      "completed_inference_requests": 13,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 9,
+        "claude-haiku-5-5": 4
+      },
+      "router_estimated_usd": 0.13921181,
+      "client_cap_reached": false,
+      "parent_verdict": "reworked",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7432",
+      "trial": 2,
+      "arm": "control",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 140.2,
+      "completed_inference_requests": 14,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 14
+      },
+      "router_estimated_usd": 0.20338779999999998,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7432",
+      "trial": 2,
+      "arm": "treatment",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 143.7,
+      "completed_inference_requests": 13,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 5,
+        "claude-haiku-5-5": 8
+      },
+      "router_estimated_usd": 0.059686395,
+      "client_cap_reached": false,
+      "parent_verdict": "reworked",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7432",
+      "trial": 3,
+      "arm": "control",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 240.3,
+      "completed_inference_requests": 20,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 20
+      },
+      "router_estimated_usd": 0.38186660000000006,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7432",
+      "trial": 3,
+      "arm": "treatment",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 210.8,
+      "completed_inference_requests": 23,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 14,
+        "claude-haiku-5-5": 9
+      },
+      "router_estimated_usd": 0.30978071999999995,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8593",
+      "trial": 1,
+      "arm": "control",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 187.5,
+      "completed_inference_requests": 19,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 19
+      },
+      "router_estimated_usd": 0.3313654000000001,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8593",
+      "trial": 1,
+      "arm": "treatment",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 176.9,
+      "completed_inference_requests": 17,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 7,
+        "claude-haiku-5-5": 10
+      },
+      "router_estimated_usd": 0.11467273000000003,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8593",
+      "trial": 2,
+      "arm": "control",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 147.9,
+      "completed_inference_requests": 14,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 14
+      },
+      "router_estimated_usd": 0.2550477,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8593",
+      "trial": 2,
+      "arm": "treatment",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 101.5,
+      "completed_inference_requests": 13,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 7,
+        "claude-haiku-5-5": 6
+      },
+      "router_estimated_usd": 0.08719043499999998,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8593",
+      "trial": 3,
+      "arm": "control",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 115.9,
+      "completed_inference_requests": 14,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 14
+      },
+      "router_estimated_usd": 0.18280900000000005,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8593",
+      "trial": 3,
+      "arm": "treatment",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 118.8,
+      "completed_inference_requests": 16,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 12,
+        "claude-haiku-5-5": 4
+      },
+      "router_estimated_usd": 0.17835171999999996,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "sympy__sympy-15349",
+      "trial": 1,
+      "arm": "control",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 234.9,
+      "completed_inference_requests": 23,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 23
+      },
+      "router_estimated_usd": 0.45855090000000004,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "sympy__sympy-15349",
+      "trial": 1,
+      "arm": "treatment",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 92.0,
+      "completed_inference_requests": 12,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 5,
+        "claude-haiku-5-5": 7
+      },
+      "router_estimated_usd": 0.046965235,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "sympy__sympy-15349",
+      "trial": 2,
+      "arm": "control",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 135.0,
+      "completed_inference_requests": 16,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 16
+      },
+      "router_estimated_usd": 0.20720540000000004,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "sympy__sympy-15349",
+      "trial": 2,
+      "arm": "treatment",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 118.4,
+      "completed_inference_requests": 14,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 10,
+        "claude-haiku-5-5": 4
+      },
+      "router_estimated_usd": 0.17331934499999996,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "sympy__sympy-15349",
+      "trial": 3,
+      "arm": "control",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 132.9,
+      "completed_inference_requests": 14,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 14
+      },
+      "router_estimated_usd": 0.2778131,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    },
+    {
+      "instance_id": "sympy__sympy-15349",
+      "trial": 3,
+      "arm": "treatment",
+      "resolved": true,
+      "judge_outcome": "swe-bench",
+      "seconds": 140.4,
+      "completed_inference_requests": 13,
+      "routed_model_counts": {
+        "claude-sonnet-5-5": 7,
+        "claude-haiku-5-5": 6
+      },
+      "router_estimated_usd": 0.06880302999999999,
+      "client_cap_reached": false,
+      "parent_verdict": "verified",
+      "child_return_correlation": "exact"
+    }
+  ],
+  "manual_review_gate": {
+    "complete": true,
+    "rework_acceptable": true,
+    "unknown_acceptable": true,
+    "default_routing_supported": false
+  }
+}
