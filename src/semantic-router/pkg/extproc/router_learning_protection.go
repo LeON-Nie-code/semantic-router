@@ -669,7 +669,7 @@ func (r *OpenAIRouter) protectionSelectionContext(
 		learningCtx.UserID,
 		learningCtx.SessionStateKey,
 	)
-	learningCtx.CacheAffinityCtx = r.buildCacheAffinityContext(&learningReqCtx, learningCtx.CandidateModels)
+	learningCtx.CacheAffinityCtx = r.buildCacheAffinityContext(&learningReqCtx, learningCtx.CandidateModels, nil)
 	return &learningCtx
 }
 

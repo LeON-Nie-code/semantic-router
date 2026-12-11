@@ -74,7 +74,7 @@ func secondTurnCacheAffinity(
 		}
 	}
 	return selection.ComputeCacheAffinityAdjustments(
-		router.buildCacheAffinityContext(ctx, refs),
+		router.buildCacheAffinityContext(ctx, refs, nil),
 		refs,
 		map[string]float64{"model-a": 0.5, "model-b": 0.5},
 	)

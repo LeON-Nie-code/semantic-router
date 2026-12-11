@@ -46,6 +46,8 @@ x-conversation-id: conversation-3
 - **Codex 的轮次元数据。** 没有这些请求头时，保护读取 Codex 的 `x-codex-turn-metadata`（或 Responses 请求的 `client_metadata`）中的 `session_id` 和 `thread_id`。
 - **配置的请求头会替换对应部分的默认值**：把 `identity.headers.agent` 设为你的 harness 不发送的请求头，即可把其子代理保持在父代理的模型上。
 
+对于携带完整对话的无状态 `/v1/responses` 请求，Router 使用解析出的会话和配置的 `identity.headers.agent` 请求头中的值来识别线程。模型选择使用该线程的上一模型和空闲时间，Replay 仍按共享会话归组。
+
 当身份可用时，Replay 记录保护所读取的会话和对话，无论来自配置的请求头还是上述默认值。当保护无法为调用生成键时，Replay 仍会把它记在 harness 指明的会话下：配置的 session 请求头、固定的会话，或 Codex 的 `session-id`。延续存储状态的 Codex Responses 调用（在 `scope: conversation` 下且不带 `x-conversation-id`），或者在 Codex 不发送的 `identity.headers.session` 下的调用，都会以这种方式记在其 `session-id` 下，因此一次运行是一个会话，而不是每次调用一个会话。OpenCode 子代理的调用记在派生它的会话下。Replay 还会根据上述 harness 默认值记录每次调用的 agent（无论保护读取的是哪个 agent 请求头），以及派生它的 agent，即 Codex 的 `x-codex-parent-thread-id`：参见 [Agent 运行](../tutorials/plugin/router-replay)。记录对话 ID 不会改变保护范围，也不会在 session 范围下重置模型归属。
 
 Responses API 将对话与响应链路分开。Router 不保存 Conversations 对象，会以 `unsupported_conversation` 拒绝指定 `conversation` 的请求，参见 [Responses 状态](../installation/protocol-compatibility#responses-state-custom-tools-and-verbosity)。`previous_response_id` 读取保留历史并提供内部链路跟踪键，不会加入或创建对话。没有它时，Router 生成内部跟踪身份。这些遥测身份不能替代路由学习保护所要求的配置身份请求头。

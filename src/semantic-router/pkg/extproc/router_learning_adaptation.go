@@ -249,7 +249,7 @@ func (r *OpenAIRouter) adaptationSelectionContext(
 	}
 	clone := *selCtx
 	clone.CandidateModels = candidates
-	clone.CacheAffinityCtx = r.buildCacheAffinityContext(ctx, candidates)
+	clone.CacheAffinityCtx = r.buildCacheAffinityContext(ctx, candidates, clone.AgenticSession)
 	if clone.AgenticSession != nil {
 		clone.AgenticSession.ModelContextWindows = r.modelContextWindows(candidates)
 	}

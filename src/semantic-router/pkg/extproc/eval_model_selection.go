@@ -264,7 +264,7 @@ func (r *OpenAIRouter) selectEvalCandidate(
 		selectionContext.SessionID = requestContext.SessionID
 		selectionContext.UserID = extractUserID(requestContext)
 		selectionContext.AgenticSession = r.buildAgenticSessionContext(requestContext, decision.ModelRefs, requestContext.SessionID, selectionContext.UserID)
-		selectionContext.CacheAffinityCtx = r.buildCacheAffinityContext(requestContext, decision.ModelRefs)
+		selectionContext.CacheAffinityCtx = r.buildCacheAffinityContext(requestContext, decision.ModelRefs, selectionContext.AgenticSession)
 	}
 	if err := r.validateProtectedCandidateOwnership(selectionContext, requestContext); err != nil {
 		return evalSelectionUnavailable(err.Error())

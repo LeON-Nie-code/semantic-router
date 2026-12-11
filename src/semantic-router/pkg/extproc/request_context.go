@@ -241,6 +241,9 @@ type RequestContext struct {
 	SessionIdleSeconds  float64 // Seconds since the last locally observed turn for this session
 	SessionIdleKnown    bool    // True when SessionIdleSeconds came from local session observation
 
+	// responseThreadObservationKey scopes stateless Responses selection to a thread.
+	responseThreadObservationKey string
+
 	// HistoryTokenCount is the estimated token count of conversation history,
 	// excluding the current turn. Source priority: the newest retained
 	// response's billed usage (InputTokens + OutputTokens) > char/4 text

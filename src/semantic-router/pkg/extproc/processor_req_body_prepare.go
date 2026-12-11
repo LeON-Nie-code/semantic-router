@@ -56,6 +56,7 @@ func (r *OpenAIRouter) runRequestPreRoutingStages(
 	}
 	observeStreamedBodyArrival(ctx)
 	populatePinnedSessionFromHeaders(ctx)
+	ctx.responseThreadObservationKey = r.resolveResponseThreadObservationKey(ctx)
 	if refusal := r.refuseExhaustedSpend(ctx); refusal != nil {
 		return requestDecisionState{}, r.respondBudgetRefused(ctx, "", refusal)
 	}

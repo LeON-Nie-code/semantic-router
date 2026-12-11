@@ -207,6 +207,8 @@ func (r *OpenAIRouter) buildSelectionContext(
 		recipeName = reqCtx.Routing.RecipeName()
 	}
 	inputTokens, expectedOutputTokens := selectionTokenBudget(reqCtx)
+	stateKey := selectionObservationKey(reqCtx, recipeName, sessionID)
+	agenticSession := r.buildAgenticSessionContextForKey(reqCtx, modelRefs, sessionID, userID, stateKey)
 
 	return &selection.SelectionContext{
 		Query:                query,
@@ -219,10 +221,10 @@ func (r *OpenAIRouter) buildSelectionContext(
 		ExpectedOutputTokens: expectedOutputTokens,
 		UserID:               userID,
 		SessionID:            sessionID,
-		SessionStateKey:      sessionKey(reqCtx, recipeName, sessionID),
-		AgenticSession:       r.buildAgenticSessionContext(reqCtx, modelRefs, sessionID, userID),
+		SessionStateKey:      stateKey,
+		AgenticSession:       agenticSession,
 		ConversationHistory:  conversationHistory,
-		CacheAffinityCtx:     r.buildCacheAffinityContext(reqCtx, modelRefs),
+		CacheAffinityCtx:     r.buildCacheAffinityContext(reqCtx, modelRefs, agenticSession),
 	}
 }
 
@@ -260,7 +262,14 @@ func (r *OpenAIRouter) buildAgenticSessionContext(
 		return nil
 	}
 	return r.buildAgenticSessionContextForKey(reqCtx, modelRefs, sessionID, userID,
-		sessionKey(reqCtx, reqCtx.Routing.RecipeName(), sessionID))
+		selectionObservationKey(reqCtx, reqCtx.Routing.RecipeName(), sessionID))
+}
+
+func selectionObservationKey(ctx *RequestContext, recipe config.RecipeName, sessionID string) string {
+	if ctx != nil && ctx.responseThreadObservationKey != "" {
+		return ctx.responseThreadObservationKey
+	}
+	return sessionKey(ctx, recipe, sessionID)
 }
 
 func (r *OpenAIRouter) buildAgenticSessionContextForKey(
@@ -281,12 +290,25 @@ func (r *OpenAIRouter) buildAgenticSessionContextForKey(
 		snapshot, hasMemory = sessiontelemetry.GetRouterSessionSnapshot(stateKey, now)
 	}
 	previousModel := reqCtx.PreviousModel
-	if previousModel == "" && hasMemory {
-		previousModel = snapshot.CurrentModel
-	}
 	idleFor := time.Duration(reqCtx.SessionIdleSeconds * float64(time.Second))
 	idleKnown := reqCtx.SessionIdleKnown
+	// A new thread is cold even if the protocol transition fields saw the
+	// shared run. Those fields still serve protocol and KV-cache consumers.
+	if stateKey != "" && stateKey == reqCtx.responseThreadObservationKey {
+		previousModel, idleFor, idleKnown = "", 0, false
+		if !hasMemory {
+			if reqCtx.learningPreview != nil {
+				last := reqCtx.learningPreview.lastModel(stateKey)
+				previousModel, idleFor, idleKnown = last.Model, last.Idle, last.Found
+			} else {
+				previousModel, idleFor, idleKnown = sessiontelemetry.GetLastModelInfo(stateKey, now)
+			}
+		}
+	}
 	if hasMemory {
+		if previousModel == "" {
+			previousModel = snapshot.CurrentModel
+		}
 		idleFor = snapshot.IdleFor
 		idleKnown = true
 	}
@@ -413,16 +435,24 @@ func (r *OpenAIRouter) modelContextWindows(modelRefs []config.ModelRef) map[stri
 // buildCacheAffinityContext extracts the pre-dispatch continuation signals used
 // by the cache-affinity estimator. Nil request context cleanly disables the
 // estimator without forcing call sites to add extra branching.
-func (r *OpenAIRouter) buildCacheAffinityContext(reqCtx *RequestContext, modelRefs []config.ModelRef) *selection.CacheAffinityContext {
+func (r *OpenAIRouter) buildCacheAffinityContext(
+	reqCtx *RequestContext,
+	modelRefs []config.ModelRef,
+	agenticSession *selection.AgenticSessionContext,
+) *selection.CacheAffinityContext {
 	if reqCtx == nil {
 		return nil
 	}
 
+	previousModel := reqCtx.PreviousModel
+	if reqCtx.responseThreadObservationKey != "" && agenticSession != nil {
+		previousModel = agenticSession.PreviousModel
+	}
 	// Missing model window metadata is valid; the estimator treats it as a
 	// neutral fit score rather than as an error.
 	affinity := &selection.CacheAffinityContext{
 		TurnIndex:           reqCtx.TurnIndex,
-		PreviousModel:       reqCtx.PreviousModel,
+		PreviousModel:       previousModel,
 		PreviousResponseID:  reqCtx.PreviousResponseID,
 		HistoryTokens:       reqCtx.HistoryTokenCount,
 		ContextTokens:       reqCtx.VSRContextTokenCount,

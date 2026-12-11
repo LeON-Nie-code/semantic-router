@@ -50,6 +50,7 @@ const promptCacheModelTTL = time.Hour
 
 func recordSessionLastModel(ctx *RequestContext) {
 	sessiontelemetry.RecordLastModel(routingSessionStateKey(ctx), ctx.RequestModel)
+	sessiontelemetry.RecordLastModel(ctx.responseThreadObservationKey, ctx.RequestModel)
 	key := promptCacheKeyStateKey(ctx)
 	sessiontelemetry.RecordLastModel(key, ctx.RequestModel)
 	if key != "" && ctx.RequestModel != "" {
@@ -162,7 +163,7 @@ func recordRouterSessionUsageFromContext(
 		recordRouterLearningUsageFromContext(ctx, usage, pricing, accounting)
 		return
 	}
-	sessiontelemetry.RecordSessionUsage(sessiontelemetry.SessionUsageParams{
+	params := sessiontelemetry.SessionUsageParams{
 		SessionID:                   routingSessionStateKey(ctx),
 		Model:                       ctx.RequestModel,
 		PromptTokens:                usage.promptTokens,
@@ -178,7 +179,15 @@ func recordRouterSessionUsageFromContext(
 		CacheReported:               usageReportsCache(usage),
 		Apart:                       ctx.protectionKeyApart,
 		Timestamp:                   time.Now(),
-	})
+	}
+	sessiontelemetry.RecordSessionUsage(params)
+	if key := ctx.responseThreadObservationKey; key != "" {
+		params.SessionID = key
+		// The run's protection boundary treats a child as apart. Its response
+		// still belongs to the child thread when Protection owns the dispatch.
+		params.Apart = false
+		sessiontelemetry.RecordSessionUsage(params)
+	}
 	recordRouterLearningUsageFromContext(ctx, usage, pricing, accounting)
 }
 

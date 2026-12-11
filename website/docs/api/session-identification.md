@@ -102,6 +102,11 @@ configured, because protection reads what they send:
   `identity.headers.agent` to a header your harness does not send to hold its
   subagents on their parent's model.
 
+For stateless `/v1/responses` requests that send the whole conversation, a
+resolved session and a value in the configured `identity.headers.agent`
+header identify the thread whose previous model and idle time inform
+selection. Replay groups those threads by their shared session.
+
 Replay records the session and conversation protection reads, from the
 configured headers or the defaults above, when that identity is available.
 When protection cannot key a call, Replay still files it under the session

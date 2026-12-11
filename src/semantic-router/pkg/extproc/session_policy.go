@@ -56,9 +56,18 @@ func commitAgenticSessionDecision(ctx *RequestContext) error {
 		return err
 	}
 	if ctx != nil && ctx.pendingSessionDecision != nil {
-		ctx.pendingSessionDecision.Timestamp = time.Now()
-		sessiontelemetry.RecordSessionDecision(*ctx.pendingSessionDecision)
-		ctx.committedSessionDecision, ctx.pendingSessionDecision = ctx.pendingSessionDecision, nil
+		decision := ctx.pendingSessionDecision
+		decision.Timestamp = time.Now()
+		sessiontelemetry.RecordSessionDecision(*decision)
+		if key := ctx.responseThreadObservationKey; key != "" && key != decision.SessionID {
+			// Protection can own the dispatch under a different key. Keep the
+			// selector's thread observation current at the same dispatch boundary.
+			observation := *decision
+			observation.SessionID = key
+			observation.PreviousModel = ""
+			sessiontelemetry.RecordSessionDecision(observation)
+		}
+		ctx.committedSessionDecision, ctx.pendingSessionDecision = decision, nil
 	}
 	return nil
 }
