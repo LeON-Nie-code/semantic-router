@@ -85,3 +85,75 @@
   - coding
   - agentic
   released_at: '2026-06-30'
+- id: meituan/longcat-image
+  display_name: LongCat-Image
+  description: A 6B text-to-image model for Chinese and English prompts and text rendering.
+  kind: physical
+  publisher: Meituan / LongCat
+  presentation:
+    logo: monogram
+    monogram: LC
+    monochrome: true
+  distribution:
+    type: open_weights
+    source: https://huggingface.co/meituan-longcat/LongCat-Image
+    license: Apache-2.0
+  family: longcat-image
+  parameter_size: 6B
+  lifecycle: active
+  capabilities:
+  - image_generation
+  modalities:
+    input:
+    - text
+    output:
+    - image
+  verification:
+    authority: Meituan / LongCat
+    status: claimed
+    verified_at: 2026-12-29
+    source: https://huggingface.co/meituan-longcat/LongCat-Image
+  tags:
+  - open_weights
+  - multimodal
+  - t2i
+  - image_generation
+  - vllm-omni
+  released_at: '2025-12-05'
+- id: meituan/longcat-image-edit
+  display_name: LongCat-Image-Edit
+  description: A 6B image editing model that follows instructions in Chinese and English.
+  kind: physical
+  publisher: Meituan / LongCat
+  presentation:
+    logo: monogram
+    monogram: LC
+    monochrome: true
+  distribution:
+    type: open_weights
+    source: https://huggingface.co/meituan-longcat/LongCat-Image-Edit
+    license: Apache-2.0
+  family: longcat-image
+  parameter_size: 6B
+  lifecycle: active
+  capabilities:
+  - image_generation
+  - vision
+  modalities:
+    input:
+    - text
+    - image
+    output:
+    - image
+  verification:
+    authority: Meituan / LongCat
+    status: claimed
+    verified_at: 2026-12-29
+    source: https://huggingface.co/meituan-longcat/LongCat-Image-Edit
+  tags:
+  - open_weights
+  - multimodal
+  - image_edit
+  - image_generation
+  - vllm-omni
+  released_at: '2025-12-05'

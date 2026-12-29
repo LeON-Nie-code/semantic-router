@@ -1,0 +1,252 @@
+- id: independent/z-image-geneval@1.0.0
+  model: tongyi-mai/z-image
+  benchmark: djghosh/geneval@1.0.0
+  benchmark_profile: published-standard
+  reasoning_effort: default
+  subject:
+    source_model: Z-Image-Base
+    source_model_slug: z-image-base
+    run_kind: independent
+  metrics:
+    overall: 0.84
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://huggingface.co/SceneWorks/Mage-Flow-Base
+    redistributable: true
+- id: independent/z-image-dpg-bench@1.0.0
+  model: tongyi-mai/z-image
+  benchmark: hu-nlp/dpg-bench@1.0.0
+  benchmark_profile: published-standard
+  reasoning_effort: default
+  subject:
+    source_model: Z-Image-Base
+    source_model_slug: z-image-base
+    run_kind: independent
+  metrics:
+    overall: 0.8814
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://huggingface.co/SceneWorks/Mage-Flow-Base
+    redistributable: true
+- id: independent/z-image-oneig-en@1.0.0
+  model: tongyi-mai/z-image
+  benchmark: oneig-bench/oneig@1.0.0
+  benchmark_profile: published-en
+  reasoning_effort: default
+  subject:
+    source_model: Z-Image-Base
+    source_model_slug: z-image-base
+    run_kind: independent
+  metrics:
+    overall: 0.546
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://huggingface.co/SceneWorks/Mage-Flow-Base
+    redistributable: true
+- id: independent/z-image-oneig-zh@1.0.0
+  model: tongyi-mai/z-image
+  benchmark: oneig-bench/oneig@1.0.0
+  benchmark_profile: published-zh
+  reasoning_effort: default
+  subject:
+    source_model: Z-Image-Base
+    source_model_slug: z-image-base
+    run_kind: independent
+  metrics:
+    overall: 0.535
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://huggingface.co/SceneWorks/Mage-Flow-Base
+    redistributable: true
+- id: independent/z-image-longtext-bench-en@1.0.0
+  model: tongyi-mai/z-image
+  benchmark: geng-longtext/longtext-bench@1.0.0
+  benchmark_profile: published-en
+  reasoning_effort: default
+  subject:
+    source_model: Z-Image-Base
+    source_model_slug: z-image-base
+    run_kind: independent
+  metrics:
+    accuracy: 0.935
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://huggingface.co/SceneWorks/Mage-Flow-Base
+    redistributable: true
+- id: independent/z-image-longtext-bench-zh@1.0.0
+  model: tongyi-mai/z-image
+  benchmark: geng-longtext/longtext-bench@1.0.0
+  benchmark_profile: published-zh
+  reasoning_effort: default
+  subject:
+    source_model: Z-Image-Base
+    source_model_slug: z-image-base
+    run_kind: independent
+  metrics:
+    accuracy: 0.936
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://huggingface.co/SceneWorks/Mage-Flow-Base
+    redistributable: true
+- id: independent/z-image-cvtg-2k@1.0.0
+  model: tongyi-mai/z-image
+  benchmark: textcraft/cvtg-2k@1.0.0
+  benchmark_profile: published-standard
+  reasoning_effort: default
+  subject:
+    source_model: Z-Image-Base
+    source_model_slug: z-image-base
+    run_kind: independent
+  metrics:
+    word_accuracy: 0.867
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://huggingface.co/SceneWorks/Mage-Flow-Base
+    redistributable: true
+- id: independent/z-image-turbo-geneval@1.0.0
+  model: tongyi-mai/z-image-turbo
+  benchmark: djghosh/geneval@1.0.0
+  benchmark_profile: published-standard
+  reasoning_effort: default
+  subject:
+    source_model: Z-Image-Turbo
+    source_model_slug: z-image-turbo
+    run_kind: independent
+  metrics:
+    overall: 0.82
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://huggingface.co/SceneWorks/Mage-Flow-Base
+    redistributable: true
+- id: independent/z-image-turbo-dpg-bench@1.0.0
+  model: tongyi-mai/z-image-turbo
+  benchmark: hu-nlp/dpg-bench@1.0.0
+  benchmark_profile: published-standard
+  reasoning_effort: default
+  subject:
+    source_model: Z-Image-Turbo
+    source_model_slug: z-image-turbo
+    run_kind: independent
+  metrics:
+    overall: 0.8486
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://huggingface.co/SceneWorks/Mage-Flow-Base
+    redistributable: true
+- id: independent/z-image-turbo-oneig-en@1.0.0
+  model: tongyi-mai/z-image-turbo
+  benchmark: oneig-bench/oneig@1.0.0
+  benchmark_profile: published-en
+  reasoning_effort: default
+  subject:
+    source_model: Z-Image-Turbo
+    source_model_slug: z-image-turbo
+    run_kind: independent
+  metrics:
+    overall: 0.528
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://huggingface.co/SceneWorks/Mage-Flow-Base
+    redistributable: true
+- id: independent/z-image-turbo-oneig-zh@1.0.0
+  model: tongyi-mai/z-image-turbo
+  benchmark: oneig-bench/oneig@1.0.0
+  benchmark_profile: published-zh
+  reasoning_effort: default
+  subject:
+    source_model: Z-Image-Turbo
+    source_model_slug: z-image-turbo
+    run_kind: independent
+  metrics:
+    overall: 0.507
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://huggingface.co/SceneWorks/Mage-Flow-Base
+    redistributable: true
+- id: independent/z-image-turbo-longtext-bench-en@1.0.0
+  model: tongyi-mai/z-image-turbo
+  benchmark: geng-longtext/longtext-bench@1.0.0
+  benchmark_profile: published-en
+  reasoning_effort: default
+  subject:
+    source_model: Z-Image-Turbo
+    source_model_slug: z-image-turbo
+    run_kind: independent
+  metrics:
+    accuracy: 0.917
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://huggingface.co/SceneWorks/Mage-Flow-Base
+    redistributable: true
+- id: independent/z-image-turbo-longtext-bench-zh@1.0.0
+  model: tongyi-mai/z-image-turbo
+  benchmark: geng-longtext/longtext-bench@1.0.0
+  benchmark_profile: published-zh
+  reasoning_effort: default
+  subject:
+    source_model: Z-Image-Turbo
+    source_model_slug: z-image-turbo
+    run_kind: independent
+  metrics:
+    accuracy: 0.926
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://huggingface.co/SceneWorks/Mage-Flow-Base
+    redistributable: true
+- id: independent/z-image-turbo-cvtg-2k@1.0.0
+  model: tongyi-mai/z-image-turbo
+  benchmark: textcraft/cvtg-2k@1.0.0
+  benchmark_profile: published-standard
+  reasoning_effort: default
+  subject:
+    source_model: Z-Image-Turbo
+    source_model_slug: z-image-turbo
+    run_kind: independent
+  metrics:
+    word_accuracy: 0.859
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://huggingface.co/SceneWorks/Mage-Flow-Base
+    redistributable: true

@@ -40,6 +40,11 @@ inventory:
           - qwen/qwen3-omni-30b-a3b-instruct
           - qwen/qwen-image
           - qwen/qwen3-tts-12hz-1.7b-customvoice
+      - publisher: Alibaba / Tongyi-MAI
+        min_representatives: 2
+        representative_models:
+          - tongyi-mai/z-image
+          - tongyi-mai/z-image-turbo
       - publisher: Allen Institute for AI
         min_representatives: 3
         representative_models:
@@ -94,10 +99,11 @@ inventory:
           - inclusionai/ling-3.0-flash
           - inclusionai/ling-3.0-flash-vl
       - publisher: Meituan / LongCat
-        min_representatives: 2
         representative_models:
           - meituan/longcat-2.5
           - meituan/longcat-2.0
+          - meituan/longcat-image
+          - meituan/longcat-image-edit
       - publisher: Meta
         representative_models:
           - meta/muse-wonder-1.0

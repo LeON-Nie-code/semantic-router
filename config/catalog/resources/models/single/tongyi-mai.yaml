@@ -1,0 +1,70 @@
+- id: tongyi-mai/z-image
+  display_name: Z-Image
+  description: A 6B text-to-image model with classifier-free guidance and Chinese and English text rendering.
+  kind: physical
+  publisher: Alibaba / Tongyi-MAI
+  presentation:
+    logo: monogram
+    monogram: Z
+    monochrome: true
+  distribution:
+    type: open_weights
+    source: https://huggingface.co/Tongyi-MAI/Z-Image
+    license: Apache-2.0
+  family: z-image
+  parameter_size: 6B
+  lifecycle: active
+  capabilities:
+  - image_generation
+  modalities:
+    input:
+    - text
+    output:
+    - image
+  verification:
+    authority: Tongyi-MAI
+    status: claimed
+    verified_at: 2026-12-29
+    source: https://huggingface.co/Tongyi-MAI/Z-Image
+  tags:
+  - open_weights
+  - multimodal
+  - t2i
+  - image_generation
+  - vllm-omni
+  released_at: '2026-01-27'
+- id: tongyi-mai/z-image-turbo
+  display_name: Z-Image-Turbo
+  description: A distilled 6B text-to-image model that generates images in eight steps.
+  kind: physical
+  publisher: Alibaba / Tongyi-MAI
+  presentation:
+    logo: monogram
+    monogram: Z
+    monochrome: true
+  distribution:
+    type: open_weights
+    source: https://huggingface.co/Tongyi-MAI/Z-Image-Turbo
+    license: Apache-2.0
+  family: z-image
+  parameter_size: 6B
+  lifecycle: active
+  capabilities:
+  - image_generation
+  modalities:
+    input:
+    - text
+    output:
+    - image
+  verification:
+    authority: Tongyi-MAI
+    status: claimed
+    verified_at: 2026-12-29
+    source: https://huggingface.co/Tongyi-MAI/Z-Image-Turbo
+  tags:
+  - open_weights
+  - multimodal
+  - t2i
+  - image_generation
+  - vllm-omni
+  released_at: '2025-11-26'

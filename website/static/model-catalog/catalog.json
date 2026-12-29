@@ -19473,6 +19473,355 @@
       }
     },
     {
+      "benchmark": "djghosh/geneval@1.0.0",
+      "benchmark_profile": "published-standard",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://huggingface.co/SceneWorks/Mage-Flow-Base",
+        "verification": "imported"
+      },
+      "id": "independent/longcat-image-geneval@1.0.0",
+      "metrics": {
+        "overall": 0.87
+      },
+      "model": "meituan/longcat-image",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "LongCat-Image",
+        "source_model_slug": "longcat-image"
+      }
+    },
+    {
+      "benchmark": "hu-nlp/dpg-bench@1.0.0",
+      "benchmark_profile": "published-standard",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://huggingface.co/SceneWorks/Mage-Flow-Base",
+        "verification": "imported"
+      },
+      "id": "independent/longcat-image-dpg-bench@1.0.0",
+      "metrics": {
+        "overall": 0.868
+      },
+      "model": "meituan/longcat-image",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "LongCat-Image",
+        "source_model_slug": "longcat-image"
+      }
+    },
+    {
+      "benchmark": "oneig-bench/oneig@1.0.0",
+      "benchmark_profile": "published-en",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://huggingface.co/SceneWorks/Mage-Flow-Base",
+        "verification": "imported"
+      },
+      "id": "independent/longcat-image-oneig-en@1.0.0",
+      "metrics": {
+        "overall": 0.516
+      },
+      "model": "meituan/longcat-image",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "LongCat-Image",
+        "source_model_slug": "longcat-image"
+      }
+    },
+    {
+      "benchmark": "oneig-bench/oneig@1.0.0",
+      "benchmark_profile": "published-zh",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://huggingface.co/SceneWorks/Mage-Flow-Base",
+        "verification": "imported"
+      },
+      "id": "independent/longcat-image-oneig-zh@1.0.0",
+      "metrics": {
+        "overall": 0.518
+      },
+      "model": "meituan/longcat-image",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "LongCat-Image",
+        "source_model_slug": "longcat-image"
+      }
+    },
+    {
+      "benchmark": "geng-longtext/longtext-bench@1.0.0",
+      "benchmark_profile": "published-en",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://huggingface.co/SceneWorks/Mage-Flow-Base",
+        "verification": "imported"
+      },
+      "id": "independent/longcat-image-longtext-bench-en@1.0.0",
+      "metrics": {
+        "accuracy": 0.885
+      },
+      "model": "meituan/longcat-image",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "LongCat-Image",
+        "source_model_slug": "longcat-image"
+      }
+    },
+    {
+      "benchmark": "geng-longtext/longtext-bench@1.0.0",
+      "benchmark_profile": "published-zh",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://huggingface.co/SceneWorks/Mage-Flow-Base",
+        "verification": "imported"
+      },
+      "id": "independent/longcat-image-longtext-bench-zh@1.0.0",
+      "metrics": {
+        "accuracy": 0.956
+      },
+      "model": "meituan/longcat-image",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "LongCat-Image",
+        "source_model_slug": "longcat-image"
+      }
+    },
+    {
+      "benchmark": "textcraft/cvtg-2k@1.0.0",
+      "benchmark_profile": "published-standard",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://huggingface.co/SceneWorks/Mage-Flow-Base",
+        "verification": "imported"
+      },
+      "id": "independent/longcat-image-cvtg-2k@1.0.0",
+      "metrics": {
+        "word_accuracy": 0.866
+      },
+      "model": "meituan/longcat-image",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "LongCat-Image",
+        "source_model_slug": "longcat-image"
+      }
+    },
+    {
+      "benchmark": "stepfun/gedit-bench@1.0.0",
+      "benchmark_profile": "published-en",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://github.com/FireRedTeam/FireRed-Image-Edit/blob/main/docs/benchmark.md",
+        "verification": "imported"
+      },
+      "id": "independent/longcat-image-edit-gedit-en@1.0.0",
+      "metrics": {
+        "g_o": 7.748,
+        "g_pq": 8.177,
+        "g_sc": 8.128
+      },
+      "model": "meituan/longcat-image-edit",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "LongCat-Image-Edit",
+        "source_model_slug": "longcat-image-edit"
+      }
+    },
+    {
+      "benchmark": "stepfun/gedit-bench@1.0.0",
+      "benchmark_profile": "published-cn",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://github.com/FireRedTeam/FireRed-Image-Edit/blob/main/docs/benchmark.md",
+        "verification": "imported"
+      },
+      "id": "independent/longcat-image-edit-gedit-cn@1.0.0",
+      "metrics": {
+        "g_o": 7.731,
+        "g_pq": 8.117,
+        "g_sc": 8.141
+      },
+      "model": "meituan/longcat-image-edit",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "LongCat-Image-Edit",
+        "source_model_slug": "longcat-image-edit"
+      }
+    },
+    {
+      "benchmark": "imgedit/imgedit@1.0.0",
+      "benchmark_profile": "published-standard",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://github.com/FireRedTeam/FireRed-Image-Edit/blob/main/docs/benchmark.md",
+        "verification": "imported"
+      },
+      "id": "independent/longcat-image-edit-imgedit@1.0.0",
+      "metrics": {
+        "overall": 4.45
+      },
+      "model": "meituan/longcat-image-edit",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "LongCat-Image-Edit",
+        "source_model_slug": "longcat-image-edit"
+      }
+    },
+    {
+      "benchmark": "red/rededit-bench@1.0.0",
+      "benchmark_profile": "published-en",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://github.com/FireRedTeam/FireRed-Image-Edit/blob/main/docs/benchmark.md",
+        "verification": "imported"
+      },
+      "id": "independent/longcat-image-edit-rededit-en@1.0.0",
+      "metrics": {
+        "overall": 4.12
+      },
+      "model": "meituan/longcat-image-edit",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "LongCat-Image-Edit",
+        "source_model_slug": "longcat-image-edit"
+      }
+    },
+    {
+      "benchmark": "red/rededit-bench@1.0.0",
+      "benchmark_profile": "published-cn",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://github.com/FireRedTeam/FireRed-Image-Edit/blob/main/docs/benchmark.md",
+        "verification": "imported"
+      },
+      "id": "independent/longcat-image-edit-rededit-cn@1.0.0",
+      "metrics": {
+        "overall": 4.12
+      },
+      "model": "meituan/longcat-image-edit",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "LongCat-Image-Edit",
+        "source_model_slug": "longcat-image-edit"
+      }
+    },
+    {
+      "benchmark": "hongzhuyi/vdebench@1.0.0",
+      "benchmark_profile": "published-local",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://huggingface.co/meituan-longcat/LongCat-Image-Edit/discussions/8",
+        "verification": "imported"
+      },
+      "id": "independent/longcat-image-edit-vdebench-local@1.0.0",
+      "metrics": {
+        "overall": 0.701
+      },
+      "model": "meituan/longcat-image-edit",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "LongCat-Image-Edit",
+        "source_model_slug": "longcat-image-edit"
+      }
+    },
+    {
+      "benchmark": "hongzhuyi/vdebench@1.0.0",
+      "benchmark_profile": "published-global",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://huggingface.co/meituan-longcat/LongCat-Image-Edit/discussions/8",
+        "verification": "imported"
+      },
+      "id": "independent/longcat-image-edit-vdebench-global@1.0.0",
+      "metrics": {
+        "overall": 0.715
+      },
+      "model": "meituan/longcat-image-edit",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "LongCat-Image-Edit",
+        "source_model_slug": "longcat-image-edit"
+      }
+    },
+    {
+      "benchmark": "geditbench/geditbench-v2@1.0.0",
+      "benchmark_profile": "published-overall",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://arxiv.org/html/2603.28547v1",
+        "verification": "imported"
+      },
+      "id": "independent/longcat-image-edit-geditbench-v2@1.0.0",
+      "metrics": {
+        "elo": 1001
+      },
+      "model": "meituan/longcat-image-edit",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "LongCat-Image-Edit",
+        "source_model_slug": "longcat-image-edit"
+      }
+    },
+    {
       "benchmark": "artificial-analysis/gdp-pdf@1.0.0",
       "benchmark_profile": "published-standard",
       "evidence": {
@@ -44598,6 +44947,328 @@
         "model_revision": "unspecified_by_source",
         "source_kind": "official_model_card",
         "variant": "Falcon H1 34B Instruct"
+      }
+    },
+    {
+      "benchmark": "djghosh/geneval@1.0.0",
+      "benchmark_profile": "published-standard",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://huggingface.co/SceneWorks/Mage-Flow-Base",
+        "verification": "imported"
+      },
+      "id": "independent/z-image-geneval@1.0.0",
+      "metrics": {
+        "overall": 0.84
+      },
+      "model": "tongyi-mai/z-image",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "Z-Image-Base",
+        "source_model_slug": "z-image-base"
+      }
+    },
+    {
+      "benchmark": "hu-nlp/dpg-bench@1.0.0",
+      "benchmark_profile": "published-standard",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://huggingface.co/SceneWorks/Mage-Flow-Base",
+        "verification": "imported"
+      },
+      "id": "independent/z-image-dpg-bench@1.0.0",
+      "metrics": {
+        "overall": 0.8814
+      },
+      "model": "tongyi-mai/z-image",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "Z-Image-Base",
+        "source_model_slug": "z-image-base"
+      }
+    },
+    {
+      "benchmark": "oneig-bench/oneig@1.0.0",
+      "benchmark_profile": "published-en",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://huggingface.co/SceneWorks/Mage-Flow-Base",
+        "verification": "imported"
+      },
+      "id": "independent/z-image-oneig-en@1.0.0",
+      "metrics": {
+        "overall": 0.546
+      },
+      "model": "tongyi-mai/z-image",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "Z-Image-Base",
+        "source_model_slug": "z-image-base"
+      }
+    },
+    {
+      "benchmark": "oneig-bench/oneig@1.0.0",
+      "benchmark_profile": "published-zh",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://huggingface.co/SceneWorks/Mage-Flow-Base",
+        "verification": "imported"
+      },
+      "id": "independent/z-image-oneig-zh@1.0.0",
+      "metrics": {
+        "overall": 0.535
+      },
+      "model": "tongyi-mai/z-image",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "Z-Image-Base",
+        "source_model_slug": "z-image-base"
+      }
+    },
+    {
+      "benchmark": "geng-longtext/longtext-bench@1.0.0",
+      "benchmark_profile": "published-en",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://huggingface.co/SceneWorks/Mage-Flow-Base",
+        "verification": "imported"
+      },
+      "id": "independent/z-image-longtext-bench-en@1.0.0",
+      "metrics": {
+        "accuracy": 0.935
+      },
+      "model": "tongyi-mai/z-image",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "Z-Image-Base",
+        "source_model_slug": "z-image-base"
+      }
+    },
+    {
+      "benchmark": "geng-longtext/longtext-bench@1.0.0",
+      "benchmark_profile": "published-zh",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://huggingface.co/SceneWorks/Mage-Flow-Base",
+        "verification": "imported"
+      },
+      "id": "independent/z-image-longtext-bench-zh@1.0.0",
+      "metrics": {
+        "accuracy": 0.936
+      },
+      "model": "tongyi-mai/z-image",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "Z-Image-Base",
+        "source_model_slug": "z-image-base"
+      }
+    },
+    {
+      "benchmark": "textcraft/cvtg-2k@1.0.0",
+      "benchmark_profile": "published-standard",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://huggingface.co/SceneWorks/Mage-Flow-Base",
+        "verification": "imported"
+      },
+      "id": "independent/z-image-cvtg-2k@1.0.0",
+      "metrics": {
+        "word_accuracy": 0.867
+      },
+      "model": "tongyi-mai/z-image",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "Z-Image-Base",
+        "source_model_slug": "z-image-base"
+      }
+    },
+    {
+      "benchmark": "djghosh/geneval@1.0.0",
+      "benchmark_profile": "published-standard",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://huggingface.co/SceneWorks/Mage-Flow-Base",
+        "verification": "imported"
+      },
+      "id": "independent/z-image-turbo-geneval@1.0.0",
+      "metrics": {
+        "overall": 0.82
+      },
+      "model": "tongyi-mai/z-image-turbo",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "Z-Image-Turbo",
+        "source_model_slug": "z-image-turbo"
+      }
+    },
+    {
+      "benchmark": "hu-nlp/dpg-bench@1.0.0",
+      "benchmark_profile": "published-standard",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://huggingface.co/SceneWorks/Mage-Flow-Base",
+        "verification": "imported"
+      },
+      "id": "independent/z-image-turbo-dpg-bench@1.0.0",
+      "metrics": {
+        "overall": 0.8486
+      },
+      "model": "tongyi-mai/z-image-turbo",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "Z-Image-Turbo",
+        "source_model_slug": "z-image-turbo"
+      }
+    },
+    {
+      "benchmark": "oneig-bench/oneig@1.0.0",
+      "benchmark_profile": "published-en",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://huggingface.co/SceneWorks/Mage-Flow-Base",
+        "verification": "imported"
+      },
+      "id": "independent/z-image-turbo-oneig-en@1.0.0",
+      "metrics": {
+        "overall": 0.528
+      },
+      "model": "tongyi-mai/z-image-turbo",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "Z-Image-Turbo",
+        "source_model_slug": "z-image-turbo"
+      }
+    },
+    {
+      "benchmark": "oneig-bench/oneig@1.0.0",
+      "benchmark_profile": "published-zh",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://huggingface.co/SceneWorks/Mage-Flow-Base",
+        "verification": "imported"
+      },
+      "id": "independent/z-image-turbo-oneig-zh@1.0.0",
+      "metrics": {
+        "overall": 0.507
+      },
+      "model": "tongyi-mai/z-image-turbo",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "Z-Image-Turbo",
+        "source_model_slug": "z-image-turbo"
+      }
+    },
+    {
+      "benchmark": "geng-longtext/longtext-bench@1.0.0",
+      "benchmark_profile": "published-en",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://huggingface.co/SceneWorks/Mage-Flow-Base",
+        "verification": "imported"
+      },
+      "id": "independent/z-image-turbo-longtext-bench-en@1.0.0",
+      "metrics": {
+        "accuracy": 0.917
+      },
+      "model": "tongyi-mai/z-image-turbo",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "Z-Image-Turbo",
+        "source_model_slug": "z-image-turbo"
+      }
+    },
+    {
+      "benchmark": "geng-longtext/longtext-bench@1.0.0",
+      "benchmark_profile": "published-zh",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://huggingface.co/SceneWorks/Mage-Flow-Base",
+        "verification": "imported"
+      },
+      "id": "independent/z-image-turbo-longtext-bench-zh@1.0.0",
+      "metrics": {
+        "accuracy": 0.926
+      },
+      "model": "tongyi-mai/z-image-turbo",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "Z-Image-Turbo",
+        "source_model_slug": "z-image-turbo"
+      }
+    },
+    {
+      "benchmark": "textcraft/cvtg-2k@1.0.0",
+      "benchmark_profile": "published-standard",
+      "evidence": {
+        "provenance": "third_party",
+        "redistributable": true,
+        "source": "https://huggingface.co/SceneWorks/Mage-Flow-Base",
+        "verification": "imported"
+      },
+      "id": "independent/z-image-turbo-cvtg-2k@1.0.0",
+      "metrics": {
+        "word_accuracy": 0.859
+      },
+      "model": "tongyi-mai/z-image-turbo",
+      "observed_at": "2026-12-29",
+      "reasoning_effort": "default",
+      "status": "available",
+      "subject": {
+        "run_kind": "independent",
+        "source_model": "Z-Image-Turbo",
+        "source_model_slug": "z-image-turbo"
       }
     },
     {
@@ -98033,6 +98704,553 @@
       "model": "meituan/longcat-2.0",
       "provenance": [],
       "reasoning_effort": "unspecified",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "tiger-ai-lab/mmlu-pro@1.0.0",
+          "benchmark_profiles": [
+            "independent-standard",
+            "published-standard"
+          ],
+          "metric": "accuracy",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 1.0
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/general@1.0.0",
+      "model": "meituan/longcat-image",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "idavidrein/gpqa-diamond@1.0.0",
+          "benchmark_profiles": [
+            "independent-standard",
+            "published-standard"
+          ],
+          "metric": "accuracy",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        },
+        {
+          "benchmark": "cais/humanitys-last-exam@1.0.0",
+          "benchmark_profiles": [
+            "independent-text-only",
+            "text-only"
+          ],
+          "metric": "accuracy",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/reasoning@1.0.0",
+      "model": "meituan/longcat-image",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "livecodebench/livecodebench@6.0.0",
+          "benchmark_profiles": [
+            "independent-code-generation",
+            "published-code-generation"
+          ],
+          "metric": "pass_at_1",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        },
+        {
+          "benchmark": "scicode-bench/scicode@1.0.0",
+          "benchmark_profiles": [
+            "independent-test-288",
+            "published-standard"
+          ],
+          "metric": "score",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/coding@1.0.0",
+      "model": "meituan/longcat-image",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "harbor/terminal-bench@2.1.0",
+          "benchmark_profiles": [
+            "independent-agent",
+            "published-agent"
+          ],
+          "metric": "resolved",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 1.0
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/agentic@1.0.0",
+      "model": "meituan/longcat-image",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "index": "vllm-sr/general@1.0.0",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.2
+        },
+        {
+          "index": "vllm-sr/reasoning@1.0.0",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.4
+        },
+        {
+          "index": "vllm-sr/coding@1.0.0",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.2
+        },
+        {
+          "index": "vllm-sr/agentic@1.0.0",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.2
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/intelligence@1.0.0",
+      "model": "meituan/longcat-image",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "djghosh/geneval@1.0.0",
+          "benchmark_profile": "published-standard",
+          "benchmark_profiles": [
+            "published-standard"
+          ],
+          "evaluation": "independent/longcat-image-geneval@1.0.0",
+          "metric": "overall",
+          "normalized": 0.87,
+          "status": "available",
+          "value": 0.87,
+          "weight": 0.5
+        },
+        {
+          "benchmark": "hu-nlp/dpg-bench@1.0.0",
+          "benchmark_profile": "published-standard",
+          "benchmark_profiles": [
+            "published-standard"
+          ],
+          "evaluation": "independent/longcat-image-dpg-bench@1.0.0",
+          "metric": "overall",
+          "normalized": 0.868,
+          "status": "available",
+          "value": 0.868,
+          "weight": 0.5
+        }
+      ],
+      "coverage": 1.0,
+      "domains": {
+        "image_generation": 86.9
+      },
+      "index": "vllm-sr/t2i@1.0.0",
+      "model": "meituan/longcat-image",
+      "provenance": [
+        "independent/longcat-image-dpg-bench@1.0.0",
+        "independent/longcat-image-geneval@1.0.0"
+      ],
+      "reasoning_effort": "default",
+      "score": 86.9,
+      "status": "available"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "stepfun/gedit-bench@1.0.0",
+          "benchmark_profiles": [
+            "published-en"
+          ],
+          "metric": "g_o",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 1.0
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/image-edit@1.0.0",
+      "model": "meituan/longcat-image",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "llair/daily-omni@1.0.0",
+          "benchmark_profiles": [
+            "published-av"
+          ],
+          "metric": "accuracy",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 1.0
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/omni-chat@1.0.0",
+      "model": "meituan/longcat-image",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "bytedance/seed-tts-eval@1.0.0",
+          "benchmark_profiles": [
+            "published-zero-shot"
+          ],
+          "metric": "wer_en",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        },
+        {
+          "benchmark": "bytedance/seed-tts-eval@1.0.0",
+          "benchmark_profiles": [
+            "published-zero-shot"
+          ],
+          "metric": "cer_zh",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/tts@1.0.0",
+      "model": "meituan/longcat-image",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "tiger-ai-lab/mmlu-pro@1.0.0",
+          "benchmark_profiles": [
+            "independent-standard",
+            "published-standard"
+          ],
+          "metric": "accuracy",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 1.0
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/general@1.0.0",
+      "model": "meituan/longcat-image-edit",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "idavidrein/gpqa-diamond@1.0.0",
+          "benchmark_profiles": [
+            "independent-standard",
+            "published-standard"
+          ],
+          "metric": "accuracy",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        },
+        {
+          "benchmark": "cais/humanitys-last-exam@1.0.0",
+          "benchmark_profiles": [
+            "independent-text-only",
+            "text-only"
+          ],
+          "metric": "accuracy",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/reasoning@1.0.0",
+      "model": "meituan/longcat-image-edit",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "livecodebench/livecodebench@6.0.0",
+          "benchmark_profiles": [
+            "independent-code-generation",
+            "published-code-generation"
+          ],
+          "metric": "pass_at_1",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        },
+        {
+          "benchmark": "scicode-bench/scicode@1.0.0",
+          "benchmark_profiles": [
+            "independent-test-288",
+            "published-standard"
+          ],
+          "metric": "score",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/coding@1.0.0",
+      "model": "meituan/longcat-image-edit",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "harbor/terminal-bench@2.1.0",
+          "benchmark_profiles": [
+            "independent-agent",
+            "published-agent"
+          ],
+          "metric": "resolved",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 1.0
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/agentic@1.0.0",
+      "model": "meituan/longcat-image-edit",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "index": "vllm-sr/general@1.0.0",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.2
+        },
+        {
+          "index": "vllm-sr/reasoning@1.0.0",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.4
+        },
+        {
+          "index": "vllm-sr/coding@1.0.0",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.2
+        },
+        {
+          "index": "vllm-sr/agentic@1.0.0",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.2
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/intelligence@1.0.0",
+      "model": "meituan/longcat-image-edit",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "djghosh/geneval@1.0.0",
+          "benchmark_profiles": [
+            "published-standard"
+          ],
+          "metric": "overall",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        },
+        {
+          "benchmark": "hu-nlp/dpg-bench@1.0.0",
+          "benchmark_profiles": [
+            "published-standard"
+          ],
+          "metric": "overall",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/t2i@1.0.0",
+      "model": "meituan/longcat-image-edit",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "stepfun/gedit-bench@1.0.0",
+          "benchmark_profile": "published-en",
+          "benchmark_profiles": [
+            "published-en"
+          ],
+          "evaluation": "independent/longcat-image-edit-gedit-en@1.0.0",
+          "metric": "g_o",
+          "normalized": 0.7748,
+          "status": "available",
+          "value": 7.748,
+          "weight": 1.0
+        }
+      ],
+      "coverage": 1.0,
+      "domains": {
+        "image_editing": 77.48
+      },
+      "index": "vllm-sr/image-edit@1.0.0",
+      "model": "meituan/longcat-image-edit",
+      "provenance": [
+        "independent/longcat-image-edit-gedit-en@1.0.0"
+      ],
+      "reasoning_effort": "default",
+      "score": 77.48,
+      "status": "available"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "llair/daily-omni@1.0.0",
+          "benchmark_profiles": [
+            "published-av"
+          ],
+          "metric": "accuracy",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 1.0
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/omni-chat@1.0.0",
+      "model": "meituan/longcat-image-edit",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "bytedance/seed-tts-eval@1.0.0",
+          "benchmark_profiles": [
+            "published-zero-shot"
+          ],
+          "metric": "wer_en",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        },
+        {
+          "benchmark": "bytedance/seed-tts-eval@1.0.0",
+          "benchmark_profiles": [
+            "published-zero-shot"
+          ],
+          "metric": "cer_zh",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/tts@1.0.0",
+      "model": "meituan/longcat-image-edit",
+      "provenance": [],
+      "reasoning_effort": "default",
       "score": null,
       "status": "missing"
     },
@@ -168902,6 +170120,556 @@
       ],
       "coverage": 0.0,
       "index": "vllm-sr/general@1.0.0",
+      "model": "tongyi-mai/z-image",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "idavidrein/gpqa-diamond@1.0.0",
+          "benchmark_profiles": [
+            "independent-standard",
+            "published-standard"
+          ],
+          "metric": "accuracy",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        },
+        {
+          "benchmark": "cais/humanitys-last-exam@1.0.0",
+          "benchmark_profiles": [
+            "independent-text-only",
+            "text-only"
+          ],
+          "metric": "accuracy",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/reasoning@1.0.0",
+      "model": "tongyi-mai/z-image",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "livecodebench/livecodebench@6.0.0",
+          "benchmark_profiles": [
+            "independent-code-generation",
+            "published-code-generation"
+          ],
+          "metric": "pass_at_1",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        },
+        {
+          "benchmark": "scicode-bench/scicode@1.0.0",
+          "benchmark_profiles": [
+            "independent-test-288",
+            "published-standard"
+          ],
+          "metric": "score",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/coding@1.0.0",
+      "model": "tongyi-mai/z-image",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "harbor/terminal-bench@2.1.0",
+          "benchmark_profiles": [
+            "independent-agent",
+            "published-agent"
+          ],
+          "metric": "resolved",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 1.0
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/agentic@1.0.0",
+      "model": "tongyi-mai/z-image",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "index": "vllm-sr/general@1.0.0",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.2
+        },
+        {
+          "index": "vllm-sr/reasoning@1.0.0",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.4
+        },
+        {
+          "index": "vllm-sr/coding@1.0.0",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.2
+        },
+        {
+          "index": "vllm-sr/agentic@1.0.0",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.2
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/intelligence@1.0.0",
+      "model": "tongyi-mai/z-image",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "djghosh/geneval@1.0.0",
+          "benchmark_profile": "published-standard",
+          "benchmark_profiles": [
+            "published-standard"
+          ],
+          "evaluation": "independent/z-image-geneval@1.0.0",
+          "metric": "overall",
+          "normalized": 0.84,
+          "status": "available",
+          "value": 0.84,
+          "weight": 0.5
+        },
+        {
+          "benchmark": "hu-nlp/dpg-bench@1.0.0",
+          "benchmark_profile": "published-standard",
+          "benchmark_profiles": [
+            "published-standard"
+          ],
+          "evaluation": "independent/z-image-dpg-bench@1.0.0",
+          "metric": "overall",
+          "normalized": 0.8814,
+          "status": "available",
+          "value": 0.8814,
+          "weight": 0.5
+        }
+      ],
+      "coverage": 1.0,
+      "domains": {
+        "image_generation": 86.07000000000001
+      },
+      "index": "vllm-sr/t2i@1.0.0",
+      "model": "tongyi-mai/z-image",
+      "provenance": [
+        "independent/z-image-dpg-bench@1.0.0",
+        "independent/z-image-geneval@1.0.0"
+      ],
+      "reasoning_effort": "default",
+      "score": 86.07000000000001,
+      "status": "available"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "stepfun/gedit-bench@1.0.0",
+          "benchmark_profiles": [
+            "published-en"
+          ],
+          "metric": "g_o",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 1.0
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/image-edit@1.0.0",
+      "model": "tongyi-mai/z-image",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "llair/daily-omni@1.0.0",
+          "benchmark_profiles": [
+            "published-av"
+          ],
+          "metric": "accuracy",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 1.0
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/omni-chat@1.0.0",
+      "model": "tongyi-mai/z-image",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "bytedance/seed-tts-eval@1.0.0",
+          "benchmark_profiles": [
+            "published-zero-shot"
+          ],
+          "metric": "wer_en",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        },
+        {
+          "benchmark": "bytedance/seed-tts-eval@1.0.0",
+          "benchmark_profiles": [
+            "published-zero-shot"
+          ],
+          "metric": "cer_zh",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/tts@1.0.0",
+      "model": "tongyi-mai/z-image",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "tiger-ai-lab/mmlu-pro@1.0.0",
+          "benchmark_profiles": [
+            "independent-standard",
+            "published-standard"
+          ],
+          "metric": "accuracy",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 1.0
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/general@1.0.0",
+      "model": "tongyi-mai/z-image-turbo",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "idavidrein/gpqa-diamond@1.0.0",
+          "benchmark_profiles": [
+            "independent-standard",
+            "published-standard"
+          ],
+          "metric": "accuracy",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        },
+        {
+          "benchmark": "cais/humanitys-last-exam@1.0.0",
+          "benchmark_profiles": [
+            "independent-text-only",
+            "text-only"
+          ],
+          "metric": "accuracy",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/reasoning@1.0.0",
+      "model": "tongyi-mai/z-image-turbo",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "livecodebench/livecodebench@6.0.0",
+          "benchmark_profiles": [
+            "independent-code-generation",
+            "published-code-generation"
+          ],
+          "metric": "pass_at_1",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        },
+        {
+          "benchmark": "scicode-bench/scicode@1.0.0",
+          "benchmark_profiles": [
+            "independent-test-288",
+            "published-standard"
+          ],
+          "metric": "score",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/coding@1.0.0",
+      "model": "tongyi-mai/z-image-turbo",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "harbor/terminal-bench@2.1.0",
+          "benchmark_profiles": [
+            "independent-agent",
+            "published-agent"
+          ],
+          "metric": "resolved",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 1.0
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/agentic@1.0.0",
+      "model": "tongyi-mai/z-image-turbo",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "index": "vllm-sr/general@1.0.0",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.2
+        },
+        {
+          "index": "vllm-sr/reasoning@1.0.0",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.4
+        },
+        {
+          "index": "vllm-sr/coding@1.0.0",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.2
+        },
+        {
+          "index": "vllm-sr/agentic@1.0.0",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.2
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/intelligence@1.0.0",
+      "model": "tongyi-mai/z-image-turbo",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "djghosh/geneval@1.0.0",
+          "benchmark_profile": "published-standard",
+          "benchmark_profiles": [
+            "published-standard"
+          ],
+          "evaluation": "independent/z-image-turbo-geneval@1.0.0",
+          "metric": "overall",
+          "normalized": 0.82,
+          "status": "available",
+          "value": 0.82,
+          "weight": 0.5
+        },
+        {
+          "benchmark": "hu-nlp/dpg-bench@1.0.0",
+          "benchmark_profile": "published-standard",
+          "benchmark_profiles": [
+            "published-standard"
+          ],
+          "evaluation": "independent/z-image-turbo-dpg-bench@1.0.0",
+          "metric": "overall",
+          "normalized": 0.8486,
+          "status": "available",
+          "value": 0.8486,
+          "weight": 0.5
+        }
+      ],
+      "coverage": 1.0,
+      "domains": {
+        "image_generation": 83.43
+      },
+      "index": "vllm-sr/t2i@1.0.0",
+      "model": "tongyi-mai/z-image-turbo",
+      "provenance": [
+        "independent/z-image-turbo-dpg-bench@1.0.0",
+        "independent/z-image-turbo-geneval@1.0.0"
+      ],
+      "reasoning_effort": "default",
+      "score": 83.43,
+      "status": "available"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "stepfun/gedit-bench@1.0.0",
+          "benchmark_profiles": [
+            "published-en"
+          ],
+          "metric": "g_o",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 1.0
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/image-edit@1.0.0",
+      "model": "tongyi-mai/z-image-turbo",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "llair/daily-omni@1.0.0",
+          "benchmark_profiles": [
+            "published-av"
+          ],
+          "metric": "accuracy",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 1.0
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/omni-chat@1.0.0",
+      "model": "tongyi-mai/z-image-turbo",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "bytedance/seed-tts-eval@1.0.0",
+          "benchmark_profiles": [
+            "published-zero-shot"
+          ],
+          "metric": "wer_en",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        },
+        {
+          "benchmark": "bytedance/seed-tts-eval@1.0.0",
+          "benchmark_profiles": [
+            "published-zero-shot"
+          ],
+          "metric": "cer_zh",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 0.5
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/tts@1.0.0",
+      "model": "tongyi-mai/z-image-turbo",
+      "provenance": [],
+      "reasoning_effort": "default",
+      "score": null,
+      "status": "missing"
+    },
+    {
+      "components": [
+        {
+          "benchmark": "tiger-ai-lab/mmlu-pro@1.0.0",
+          "benchmark_profiles": [
+            "independent-standard",
+            "published-standard"
+          ],
+          "metric": "accuracy",
+          "normalized": null,
+          "status": "missing",
+          "value": null,
+          "weight": 1.0
+        }
+      ],
+      "coverage": 0.0,
+      "index": "vllm-sr/general@1.0.0",
       "model": "videollama/videollama2-7b",
       "provenance": [],
       "reasoning_effort": "default",
@@ -187560,6 +189328,98 @@
     },
     {
       "capabilities": [
+        "image_generation"
+      ],
+      "description": "A 6B text-to-image model for Chinese and English prompts and text rendering.",
+      "display_name": "LongCat-Image",
+      "distribution": {
+        "license": "Apache-2.0",
+        "source": "https://huggingface.co/meituan-longcat/LongCat-Image",
+        "type": "open_weights"
+      },
+      "family": "longcat-image",
+      "id": "meituan/longcat-image",
+      "kind": "physical",
+      "lifecycle": "active",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "image"
+        ]
+      },
+      "parameter_size": "6B",
+      "presentation": {
+        "logo": "monogram",
+        "monochrome": true,
+        "monogram": "LC"
+      },
+      "publisher": "Meituan / LongCat",
+      "released_at": "2025-12-05",
+      "tags": [
+        "open_weights",
+        "multimodal",
+        "t2i",
+        "image_generation",
+        "vllm-omni"
+      ],
+      "verification": {
+        "authority": "Meituan / LongCat",
+        "source": "https://huggingface.co/meituan-longcat/LongCat-Image",
+        "status": "claimed",
+        "verified_at": "2026-12-29"
+      }
+    },
+    {
+      "capabilities": [
+        "image_generation",
+        "vision"
+      ],
+      "description": "A 6B image editing model that follows instructions in Chinese and English.",
+      "display_name": "LongCat-Image-Edit",
+      "distribution": {
+        "license": "Apache-2.0",
+        "source": "https://huggingface.co/meituan-longcat/LongCat-Image-Edit",
+        "type": "open_weights"
+      },
+      "family": "longcat-image",
+      "id": "meituan/longcat-image-edit",
+      "kind": "physical",
+      "lifecycle": "active",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "image"
+        ]
+      },
+      "parameter_size": "6B",
+      "presentation": {
+        "logo": "monogram",
+        "monochrome": true,
+        "monogram": "LC"
+      },
+      "publisher": "Meituan / LongCat",
+      "released_at": "2025-12-05",
+      "tags": [
+        "open_weights",
+        "multimodal",
+        "image_edit",
+        "image_generation",
+        "vllm-omni"
+      ],
+      "verification": {
+        "authority": "Meituan / LongCat",
+        "source": "https://huggingface.co/meituan-longcat/LongCat-Image-Edit",
+        "status": "claimed",
+        "verified_at": "2026-12-29"
+      }
+    },
+    {
+      "capabilities": [
         "chat",
         "reasoning",
         "tools",
@@ -192258,6 +194118,96 @@
         "source": "https://huggingface.co/tiiuae/Falcon-H1-34B-Instruct",
         "status": "claimed",
         "verified_at": "2026-09-27"
+      }
+    },
+    {
+      "capabilities": [
+        "image_generation"
+      ],
+      "description": "A 6B text-to-image model with classifier-free guidance and Chinese and English text rendering.",
+      "display_name": "Z-Image",
+      "distribution": {
+        "license": "Apache-2.0",
+        "source": "https://huggingface.co/Tongyi-MAI/Z-Image",
+        "type": "open_weights"
+      },
+      "family": "z-image",
+      "id": "tongyi-mai/z-image",
+      "kind": "physical",
+      "lifecycle": "active",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "image"
+        ]
+      },
+      "parameter_size": "6B",
+      "presentation": {
+        "logo": "monogram",
+        "monochrome": true,
+        "monogram": "Z"
+      },
+      "publisher": "Alibaba / Tongyi-MAI",
+      "released_at": "2026-01-27",
+      "tags": [
+        "open_weights",
+        "multimodal",
+        "t2i",
+        "image_generation",
+        "vllm-omni"
+      ],
+      "verification": {
+        "authority": "Tongyi-MAI",
+        "source": "https://huggingface.co/Tongyi-MAI/Z-Image",
+        "status": "claimed",
+        "verified_at": "2026-12-29"
+      }
+    },
+    {
+      "capabilities": [
+        "image_generation"
+      ],
+      "description": "A distilled 6B text-to-image model that generates images in eight steps.",
+      "display_name": "Z-Image-Turbo",
+      "distribution": {
+        "license": "Apache-2.0",
+        "source": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+        "type": "open_weights"
+      },
+      "family": "z-image",
+      "id": "tongyi-mai/z-image-turbo",
+      "kind": "physical",
+      "lifecycle": "active",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "image"
+        ]
+      },
+      "parameter_size": "6B",
+      "presentation": {
+        "logo": "monogram",
+        "monochrome": true,
+        "monogram": "Z"
+      },
+      "publisher": "Alibaba / Tongyi-MAI",
+      "released_at": "2025-11-26",
+      "tags": [
+        "open_weights",
+        "multimodal",
+        "t2i",
+        "image_generation",
+        "vllm-omni"
+      ],
+      "verification": {
+        "authority": "Tongyi-MAI",
+        "source": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+        "status": "claimed",
+        "verified_at": "2026-12-29"
       }
     },
     {
@@ -201425,6 +203375,62 @@
             "source": "https://huggingface.co/tiiuae/Falcon-H1-34B-Instruct",
             "status": "claimed",
             "verified_at": "2026-09-27"
+          }
+        },
+        {
+          "catalog": "tongyi-mai/z-image",
+          "id": "Tongyi-MAI/Z-Image",
+          "lifecycle": "active",
+          "protocols": [
+            "openai/images@1"
+          ],
+          "relationship": "self_hosted",
+          "verification": {
+            "source": "https://huggingface.co/Tongyi-MAI/Z-Image",
+            "status": "claimed",
+            "verified_at": "2026-12-29"
+          }
+        },
+        {
+          "catalog": "tongyi-mai/z-image-turbo",
+          "id": "Tongyi-MAI/Z-Image-Turbo",
+          "lifecycle": "active",
+          "protocols": [
+            "openai/images@1"
+          ],
+          "relationship": "self_hosted",
+          "verification": {
+            "source": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+            "status": "claimed",
+            "verified_at": "2026-12-29"
+          }
+        },
+        {
+          "catalog": "meituan/longcat-image",
+          "id": "meituan-longcat/LongCat-Image",
+          "lifecycle": "active",
+          "protocols": [
+            "openai/images@1"
+          ],
+          "relationship": "self_hosted",
+          "verification": {
+            "source": "https://huggingface.co/meituan-longcat/LongCat-Image",
+            "status": "claimed",
+            "verified_at": "2026-12-29"
+          }
+        },
+        {
+          "catalog": "meituan/longcat-image-edit",
+          "id": "meituan-longcat/LongCat-Image-Edit",
+          "lifecycle": "active",
+          "protocols": [
+            "openai/images@1"
+          ],
+          "relationship": "self_hosted",
+          "verification": {
+            "source": "https://huggingface.co/meituan-longcat/LongCat-Image-Edit",
+            "status": "claimed",
+            "verified_at": "2026-12-29"
           }
         },
         {

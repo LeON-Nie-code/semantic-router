@@ -267,3 +267,277 @@
     verification: claimed
     source: https://huggingface.co/meituan-longcat/LongCat-2.5/blob/60032d966e6369b822f0e61d2eff01368d38b111/README.md
     redistributable: true
+- id: independent/longcat-image-geneval@1.0.0
+  model: meituan/longcat-image
+  benchmark: djghosh/geneval@1.0.0
+  benchmark_profile: published-standard
+  reasoning_effort: default
+  subject:
+    source_model: LongCat-Image
+    source_model_slug: longcat-image
+    run_kind: independent
+  metrics:
+    overall: 0.87
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://huggingface.co/SceneWorks/Mage-Flow-Base
+    redistributable: true
+- id: independent/longcat-image-dpg-bench@1.0.0
+  model: meituan/longcat-image
+  benchmark: hu-nlp/dpg-bench@1.0.0
+  benchmark_profile: published-standard
+  reasoning_effort: default
+  subject:
+    source_model: LongCat-Image
+    source_model_slug: longcat-image
+    run_kind: independent
+  metrics:
+    overall: 0.868
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://huggingface.co/SceneWorks/Mage-Flow-Base
+    redistributable: true
+- id: independent/longcat-image-oneig-en@1.0.0
+  model: meituan/longcat-image
+  benchmark: oneig-bench/oneig@1.0.0
+  benchmark_profile: published-en
+  reasoning_effort: default
+  subject:
+    source_model: LongCat-Image
+    source_model_slug: longcat-image
+    run_kind: independent
+  metrics:
+    overall: 0.516
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://huggingface.co/SceneWorks/Mage-Flow-Base
+    redistributable: true
+- id: independent/longcat-image-oneig-zh@1.0.0
+  model: meituan/longcat-image
+  benchmark: oneig-bench/oneig@1.0.0
+  benchmark_profile: published-zh
+  reasoning_effort: default
+  subject:
+    source_model: LongCat-Image
+    source_model_slug: longcat-image
+    run_kind: independent
+  metrics:
+    overall: 0.518
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://huggingface.co/SceneWorks/Mage-Flow-Base
+    redistributable: true
+- id: independent/longcat-image-longtext-bench-en@1.0.0
+  model: meituan/longcat-image
+  benchmark: geng-longtext/longtext-bench@1.0.0
+  benchmark_profile: published-en
+  reasoning_effort: default
+  subject:
+    source_model: LongCat-Image
+    source_model_slug: longcat-image
+    run_kind: independent
+  metrics:
+    accuracy: 0.885
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://huggingface.co/SceneWorks/Mage-Flow-Base
+    redistributable: true
+- id: independent/longcat-image-longtext-bench-zh@1.0.0
+  model: meituan/longcat-image
+  benchmark: geng-longtext/longtext-bench@1.0.0
+  benchmark_profile: published-zh
+  reasoning_effort: default
+  subject:
+    source_model: LongCat-Image
+    source_model_slug: longcat-image
+    run_kind: independent
+  metrics:
+    accuracy: 0.956
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://huggingface.co/SceneWorks/Mage-Flow-Base
+    redistributable: true
+- id: independent/longcat-image-cvtg-2k@1.0.0
+  model: meituan/longcat-image
+  benchmark: textcraft/cvtg-2k@1.0.0
+  benchmark_profile: published-standard
+  reasoning_effort: default
+  subject:
+    source_model: LongCat-Image
+    source_model_slug: longcat-image
+    run_kind: independent
+  metrics:
+    word_accuracy: 0.866
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://huggingface.co/SceneWorks/Mage-Flow-Base
+    redistributable: true
+- id: independent/longcat-image-edit-gedit-en@1.0.0
+  model: meituan/longcat-image-edit
+  benchmark: stepfun/gedit-bench@1.0.0
+  benchmark_profile: published-en
+  reasoning_effort: default
+  subject:
+    source_model: LongCat-Image-Edit
+    source_model_slug: longcat-image-edit
+    run_kind: independent
+  metrics:
+    g_o: 7.748
+    g_sc: 8.128
+    g_pq: 8.177
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://github.com/FireRedTeam/FireRed-Image-Edit/blob/main/docs/benchmark.md
+    redistributable: true
+- id: independent/longcat-image-edit-gedit-cn@1.0.0
+  model: meituan/longcat-image-edit
+  benchmark: stepfun/gedit-bench@1.0.0
+  benchmark_profile: published-cn
+  reasoning_effort: default
+  subject:
+    source_model: LongCat-Image-Edit
+    source_model_slug: longcat-image-edit
+    run_kind: independent
+  metrics:
+    g_o: 7.731
+    g_sc: 8.141
+    g_pq: 8.117
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://github.com/FireRedTeam/FireRed-Image-Edit/blob/main/docs/benchmark.md
+    redistributable: true
+- id: independent/longcat-image-edit-imgedit@1.0.0
+  model: meituan/longcat-image-edit
+  benchmark: imgedit/imgedit@1.0.0
+  benchmark_profile: published-standard
+  reasoning_effort: default
+  subject:
+    source_model: LongCat-Image-Edit
+    source_model_slug: longcat-image-edit
+    run_kind: independent
+  metrics:
+    overall: 4.45
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://github.com/FireRedTeam/FireRed-Image-Edit/blob/main/docs/benchmark.md
+    redistributable: true
+- id: independent/longcat-image-edit-rededit-en@1.0.0
+  model: meituan/longcat-image-edit
+  benchmark: red/rededit-bench@1.0.0
+  benchmark_profile: published-en
+  reasoning_effort: default
+  subject:
+    source_model: LongCat-Image-Edit
+    source_model_slug: longcat-image-edit
+    run_kind: independent
+  metrics:
+    overall: 4.12
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://github.com/FireRedTeam/FireRed-Image-Edit/blob/main/docs/benchmark.md
+    redistributable: true
+- id: independent/longcat-image-edit-rededit-cn@1.0.0
+  model: meituan/longcat-image-edit
+  benchmark: red/rededit-bench@1.0.0
+  benchmark_profile: published-cn
+  reasoning_effort: default
+  subject:
+    source_model: LongCat-Image-Edit
+    source_model_slug: longcat-image-edit
+    run_kind: independent
+  metrics:
+    overall: 4.12
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://github.com/FireRedTeam/FireRed-Image-Edit/blob/main/docs/benchmark.md
+    redistributable: true
+- id: independent/longcat-image-edit-vdebench-local@1.0.0
+  model: meituan/longcat-image-edit
+  benchmark: hongzhuyi/vdebench@1.0.0
+  benchmark_profile: published-local
+  reasoning_effort: default
+  subject:
+    source_model: LongCat-Image-Edit
+    source_model_slug: longcat-image-edit
+    run_kind: independent
+  metrics:
+    overall: 0.701
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://huggingface.co/meituan-longcat/LongCat-Image-Edit/discussions/8
+    redistributable: true
+- id: independent/longcat-image-edit-vdebench-global@1.0.0
+  model: meituan/longcat-image-edit
+  benchmark: hongzhuyi/vdebench@1.0.0
+  benchmark_profile: published-global
+  reasoning_effort: default
+  subject:
+    source_model: LongCat-Image-Edit
+    source_model_slug: longcat-image-edit
+    run_kind: independent
+  metrics:
+    overall: 0.715
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://huggingface.co/meituan-longcat/LongCat-Image-Edit/discussions/8
+    redistributable: true
+- id: independent/longcat-image-edit-geditbench-v2@1.0.0
+  model: meituan/longcat-image-edit
+  benchmark: geditbench/geditbench-v2@1.0.0
+  benchmark_profile: published-overall
+  reasoning_effort: default
+  subject:
+    source_model: LongCat-Image-Edit
+    source_model_slug: longcat-image-edit
+    run_kind: independent
+  metrics:
+    elo: 1001
+  status: available
+  observed_at: 2026-12-29
+  evidence:
+    provenance: third_party
+    verification: imported
+    source: https://arxiv.org/html/2603.28547v1
+    redistributable: true

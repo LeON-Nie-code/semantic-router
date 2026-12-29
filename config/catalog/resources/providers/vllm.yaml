@@ -1056,6 +1056,46 @@ models:
     status: claimed
     verified_at: 2026-09-27
     source: https://huggingface.co/tiiuae/Falcon-H1-34B-Instruct
+- catalog: tongyi-mai/z-image
+  relationship: self_hosted
+  id: Tongyi-MAI/Z-Image
+  protocols:
+  - openai/images@1
+  lifecycle: active
+  verification:
+    status: claimed
+    verified_at: 2026-12-29
+    source: https://huggingface.co/Tongyi-MAI/Z-Image
+- catalog: tongyi-mai/z-image-turbo
+  relationship: self_hosted
+  id: Tongyi-MAI/Z-Image-Turbo
+  protocols:
+  - openai/images@1
+  lifecycle: active
+  verification:
+    status: claimed
+    verified_at: 2026-12-29
+    source: https://huggingface.co/Tongyi-MAI/Z-Image-Turbo
+- catalog: meituan/longcat-image
+  relationship: self_hosted
+  id: meituan-longcat/LongCat-Image
+  protocols:
+  - openai/images@1
+  lifecycle: active
+  verification:
+    status: claimed
+    verified_at: 2026-12-29
+    source: https://huggingface.co/meituan-longcat/LongCat-Image
+- catalog: meituan/longcat-image-edit
+  relationship: self_hosted
+  id: meituan-longcat/LongCat-Image-Edit
+  protocols:
+  - openai/images@1
+  lifecycle: active
+  verification:
+    status: claimed
+    verified_at: 2026-12-29
+    source: https://huggingface.co/meituan-longcat/LongCat-Image-Edit
 - catalog: qwen/qwen-image
   relationship: self_hosted
   id: Qwen/Qwen-Image
